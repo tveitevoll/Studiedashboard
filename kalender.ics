@@ -1080,9 +1080,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:utd-FHA851-20261218-fristinnleveringeksamens@playful-naiad-32224f.netlify.app
-DTSTAMP:20260804T120000Z
+DTSTAMP:20261202T120000Z
+SEQUENCE:1
 SUMMARY:FHA851 – Frist: innlevering eksamensmappe (Wiseflow)
-DESCRIPTION:Mappevurdering (bestått/ikke bestått): de seks reviderte arbeidsoppdragene + refleksjonstekst 500 ord (APA7). Mappa åpner senest 1 uke før.
+DESCRIPTION:Mappevurdering (bestått/ikke bestått): de seks reviderte arbeidsoppdragene + refleksjonstekst 500 ord (APA7). WISEflow åpnet 4.12 kl. 09.00\, frist 18.12 kl. 14.00 norsk tid (bekreftet i e-post fra HVL 2.12).
 DTSTART;TZID=Europe/Oslo:20261218T140000
 DTEND;TZID=Europe/Oslo:20261218T150000
 BEGIN:VALARM
@@ -2597,6 +2598,24 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:MASTER – Eksamen: høring om masteroppgaven i idrettsvitenskap (USN)
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utd-FHA851-20261204-mappeeksamenapner@playful-naiad-32224f.netlify.app
+DTSTAMP:20261202T120000Z
+SUMMARY:FHA851 – Mappeeksamen åpner i WISEflow
+DESCRIPTION:Flowen åpner 4.12 kl. 09.00 norsk tid (12.00 UAE). Innleveringsfrist 18.12 kl. 14.00 norsk tid (17.00 UAE).
+DTSTART;TZID=Europe/Oslo:20261204T090000
+DTEND;TZID=Europe/Oslo:20261204T093000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FHA851 – Mappeeksamen åpner i WISEflow
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FHA851 – Mappeeksamen åpner i WISEflow
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
