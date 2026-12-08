@@ -935,11 +935,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:utd-ERN851-20261217-justerendedigitalmuntlig@playful-naiad-32224f.netlify.app
-DTSTAMP:20260804T120000Z
+DTSTAMP:20261208T110000Z
+SEQUENCE:1
 SUMMARY:ERN851 – Justerende digital muntlig eksamen
-DESCRIPTION:17. eller 18. desember – individuell tid kommer.
-DTSTART;VALUE=DATE:20261217
-DTEND;VALUE=DATE:20261219
+DESCRIPTION:Torsdag 17.12 kl. 10.30 norsk tid (13.30 UAE) på Zoom\, lenke kommer i Canvas. Spørsmål fra den skriftlige oppgaven og ett trukket tema fra pensum.
+LOCATION:Zoom
+DTSTART;TZID=Europe/Oslo:20261217T103000
+DTEND;TZID=Europe/Oslo:20261217T110000
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:ERN851 – Justerende digital muntlig eksamen

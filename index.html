@@ -442,7 +442,7 @@
 <script>
 /* ============ DATABLOKK – redigeres når nye datoer kommer ============ */
 const DATA = {
-  oppdatert: '2. desember 2026 (v96)',
+  oppdatert: '8. desember 2026 (v97)',
 
   BETALING: [
     { inst:'NIH', forhand:['betalt'], notat:'' },
@@ -552,7 +552,7 @@ const DATA = {
     { start:'2026-11-27', koder:['ERN851'], emne:'ERN851', tittel:'Påminnelse: lever ERN851-hjemmeeksamen nå (2 uker før fristen 11.12)', type:'frist', status:'bekreftet', notat:'Egen påminnelse etter avtale med Åsmund 29.10: oppgaven er ferdig skrevet, lever den to uker før fristen 11.12.' },
     { start:'2026-12-11', koder:['ERN851'], emne:'ERN851', tittel:'Hjemmeeksamen: lever fullstendig oppgave (3000 ord ±10 %)', type:'frist', eks:true, status:'bekreftet', notat:'Del 1 av eksamen, basert på eget forskningsprosjekt. Metodedelene vektlegges særlig.' },
     { start:'2026-12-11', koder:['MARE520'], emne:'MARE520', tittel:'Slutt på modulundervisningen (selvstudium 14.–16.12)', type:'info', status:'bekreftet' },
-    { start:'2026-12-17', slutt:'2026-12-18', koder:['ERN851'], emne:'ERN851', tittel:'Justerende digital muntlig eksamen', type:'eksamen', status:'bekreftet', notat:'17. eller 18. desember – individuell tid kommer. Karakter A–F settes etter hjemmeeksamen (11.12) + justerende muntlig.' },
+    { start:'2026-12-17', tid:'kl. 10.30–11.00', koder:['ERN851'], emne:'ERN851', tittel:'Justerende digital muntlig eksamen', type:'eksamen', status:'bekreftet', notat:'Torsdag 17.12 kl. 10.30 norsk tid (13.30 UAE) på Zoom, lenke kommer i Canvas. Spørsmål knyttet til den skriftlige oppgaven og ett tilfeldig trukket tema fra pensum, som teller likt. Karakteren kan gå én opp eller én ned. Tidsplan fra Canvas 8.12. Karakter A–F settes etter hjemmeeksamen (11.12) + justerende muntlig.' },
     { start:'2026-12-18', tid:'kl. 16.00–16.30', koder:['MARE520'], emne:'MARE520', tittel:'Individuell muntlig eksamen på Zoom (gruppe 2)', type:'eksamen', status:'bekreftet', notat:'Fredag 18.12 kl. 16.00–16.30 norsk tid (gruppe 2, timeplan i Canvas). Presentasjon maks 20 min, 30 min satt av. Logg inn på Zoom 10 min før; du slippes inn på din tid. Muntlig forsvar av den skriftlige casen; karakteren er karakteren for emnet og gis med en gang (A–F). Notater på papir er lov, KI er ikke lov.' },
     // --- Lagt til 1.8.2026 frå HVL Canvas-kalender (TimeEdit) ---
     // FHA851 – digital undervisning (torsdager kl. 09–11)
@@ -1383,7 +1383,7 @@ const AK = {
   'MIK-1025': ['Fullfør modulene i Canvas (fullført)','Flervalgseksamen i Canvas – BESTÅTT 18.9.2026 (vindu 1)'],
   'PED323': ['Oppstartssamling 26.–27.8 kl. 17','Arbeidsoppgave 1 – frist 2.10 kl. 14','Feedback til Catharina Nilsen Undrum – 6.10 kl. 16','Arbeidsoppgave 2 – frist 30.10 kl. 14','Tilbakemelding til medstudent – 3.11 kl. 16','Eksamensoppgaven kommer 24.11','Eksamensmappe – frist 8.12 kl. 13'],
   'SPESPED101': ['Min. 70 % deltakelse (10 tirsdagsøkter 25.8–3.11)','Fagtekst 2000 ord – frist 7.10','72-timers hjemmeeksamen i WISEflow 24.11 kl. 09 → 27.11 kl. 09 (maks 2000 ord)'],
-  'ERN851': ['Obligatorisk samling 16.9','Obligatorisk samling 14.10','Obligatorisk samling 18.11','80 % fremmøte på oblig. aktiviteter','Skriftlig oppgave (frist 11.12)','Justerende muntlig eksamen 17./18.12'],
+  'ERN851': ['Obligatorisk samling 16.9','Obligatorisk samling 14.10','Obligatorisk samling 18.11','80 % fremmøte på oblig. aktiviteter','Skriftlig oppgave (frist 11.12)','Justerende muntlig eksamen 17.12 kl. 10.30'],
   'KRØ100': ['Avsluttende oppgave i alle fem temaene (quiz 1–3 m/full skår · tema 4 råd/tips frist 1.11 · tema 5 egenvurdering)','Individuelt skriftlig arbeidskrav m/ medstudentvurdering (utkast 16.10 · vurdering 23.10 · endelig 6.11 kl. 23.59)','Digital gruppesamtale i eksamensgruppa om trekktemaene + rapport (én leverer for hele gruppa, før eksamen)','Gruppeeksamen ons 25.11 kl. 14.05–14.50 (digital, 45 min)'],
   'MARE510': ['Digital story (individuell)','Gruppepresentasjon','65 % deltakelse i asynkrone diskusjoner','Porteføljeeksamen (levert 19.10) – RESULTAT: B'],
   'MARE520': ['Muntlig casepresentasjon i gruppe 5 (veileder Yaya Balla) – 27.10 kl. 13.00–15.30 på Zoom','Nettdiskusjoner: innlegg + svar i alle 5 (frister 16./18.10, 23./25.10, 6./8.11, 20./22.11, 4./6.12)','Skriftlig case 3000 ord ±10 % – frist 10.12 kl. 12.00 (Canvas Assignments)','Individuell muntlig eksamen 17.–18.12 kl. 12–17 (maks 20 min, Zoom)'],
