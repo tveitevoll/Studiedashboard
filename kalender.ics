@@ -2719,4 +2719,20 @@ DESCRIPTION:Kursstart: Umeå (2IP039) og Linné (5IV31E)
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:utd-SEL120-20261231-soknadsfrist@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T170000Z
+SUMMARY:SEL120 – søknadsfrist (UiS)\, søknad registrert
+DESCRIPTION:Søknaden er registrert. Opptak ikke bekreftet.
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+END:VEVENT
+BEGIN:VEVENT
+UID:utd-SEL130-20270110-soknadsfrist@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T170000Z
+SUMMARY:SEL130 – søknadsfrist (UiS)\, søknad registrert
+DESCRIPTION:Søknaden er registrert. Opptak ikke bekreftet.
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+END:VEVENT
 END:VCALENDAR

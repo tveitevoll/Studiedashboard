@@ -37,6 +37,9 @@
   .brand .logo b{color:var(--rust)}
   .brand .tag{font-size:11px;font-weight:600;color:var(--dus);letter-spacing:.04em}
   .hmeta{font-size:11px;color:var(--dus);font-weight:500}
+  .semsw{display:inline-flex;border:1px solid var(--kant2);border-radius:999px;overflow:hidden;background:var(--kort)}
+  .semsw button{border:0;background:transparent;color:var(--dus);font:inherit;font-size:12.5px;font-weight:800;padding:7px 14px;cursor:pointer;min-height:34px}
+  .semsw button.aktiv{background:var(--rust);color:#fff}
   .tabs{display:flex;gap:7px;justify-content:center;padding:4px 16px 12px;flex-wrap:wrap;max-width:1080px;margin:0 auto}
   .tab{border:1px solid var(--kant2);background:var(--kort);color:var(--dus);font:inherit;font-size:13px;font-weight:700;
     padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .15s;min-height:38px}
@@ -414,6 +417,7 @@
 <header>
   <div class="hbar">
     <div class="brand"><span class="logo"><b>U</b>TDANNING</span><span class="tag">STUDIEDASHBOARD · 2026–2030</span></div>
+    <div class="semsw" id="semsw" title="Bytt semester"><button data-sem="H26">Høst 2026</button><button data-sem="V27">Vår 2027</button></div>
     <div class="hmeta" id="hmeta"></div>
   </div>
   <div class="tabs" id="tabs">
@@ -762,7 +766,7 @@
 <script>
 /* ============ DATABLOKK – redigeres når nye datoer kommer ============ */
 const DATA = {
-  oppdatert: '12. desember 2026 (v99)',
+  oppdatert: '12. desember 2026 (v100)',
 
   BETALING: [
     { inst:'NIH', forhand:['betalt'], notat:'' },
@@ -944,6 +948,8 @@ const DATA = {
     { start:'2026-12-10', tid:'kl. 12.00', koder:['MARE520'], emne:'MARE520', tittel:'FRIST: skriftlig case 3000 ord ±10 % (arbeidskrav 2)', type:'frist', eks:true, oblig:true, status:'bekreftet', notat:'Leveres i Canvas Assignments (fristen bekreftet i Canvas-oppgaven). Muntlig eksamen 17.–18.12 bygger på denne. Alle arbeidskrav skal være godkjent innen 10.12. APA-stil. To veiledningsøkter à 45 min på utkast før fristen (avtales med Yaya Balla).' },
     { start:'2026-11-20', koder:['MASTER'], emne:'MASTER', tittel:'Eksamen: innlevering masteroppgave idrettsvitenskap (USN)', type:'eksamen', oblig:true, status:'bekreftet', notat:'Dato fra Åsmund 9.10. Klokkeslett ikke oppgitt – sjekk WISEflow/Studentweb. Oppmelding må være i orden.' },
     { start:'2026-12-14', tid:'kl. 12–15', koder:['MASTER'], emne:'MASTER', tittel:'Eksamen: høring om masteroppgaven i idrettsvitenskap (USN)', type:'eksamen', oblig:true, status:'bekreftet', notat:'På Teams, mandag 14.12 kl. 12.00–15.00 norsk tid (15.00–18.00 UAE). Dato, tid og form fra Åsmund 27.11.' },
+    { start:'2026-12-31', koder:['SEL120'], emne:'SEL120', tittel:'Søknadsfrist SEL120 (UiS) – søknad registrert', type:'info', status:'bekreftet', notat:'Søknaden er registrert. Opptak ikke bekreftet.' },
+    { start:'2027-01-10', koder:['SEL130'], emne:'SEL130', tittel:'Søknadsfrist SEL130 (UiS) – søknad registrert', type:'info', status:'bekreftet', notat:'Søknaden er registrert. Opptak ikke bekreftet.' },
     { start:'2026-12-25', koder:['5IV31E'], emne:'5IV31E', tittel:'Linné: studentkonto kan hentes (account.lnu.se)', type:'info', status:'bekreft', notat:'Tidligste dato for nasjonal opptaksrunde VT2027. Datoen er foreløpig (Linnés serviceportal, oppdatert 7.12.2026). Kontoen gir Min sida, studentmail og Moodle. Se Sverige-fanen.' },
     { start:'2027-01-11', slutt:'2027-01-19', koder:['2IP039'], emne:'2IP039', tittel:'Frist: registrering på Magisterkurs i idrottspedagogik (Umeå, Ladok)', type:'frist', oblig:true, status:'bekreftet', notat:'Nettregistrering i Ladok via Studentwebben er åpen 11.–19.1.2027. Uten registrering kan plassen ryke. Krever aktivert Umu-id og MFA (mulig omtrent en uke før terminstart, ofte tidligere). Kilde: velkomstinformasjonen VT2027, lest 12.12.2026. Se Sverige-fanen.' },
     { start:'2027-01-11', slutt:'2027-01-18', koder:['5IV31E'], emne:'5IV31E', tittel:'Frist: registrering på Självständigt arbete (Master) i idrottsvetenskap (Linné, Ladok)', type:'frist', oblig:true, status:'bekreftet', notat:'Registrering i Ladok för studenter åpner en uke før kursstart og må være gjort senest ved kursstart 18.1.2027 for å beholde plassen. Åpningsdatoen 11.1 følger av regelen, Linné oppgir den ikke som dato. Kilde: lnu.se/student/ny-student, lest 12.12.2026. Se Sverige-fanen.' },
@@ -1033,6 +1039,46 @@ const DATA = {
       form:'Selvstendig arbeid og veiledning, fysisk eller digitalt etter avtale.',
       vurdering:'Innlevering av masteroppgaven 20.11.2026 (klokkeslett ikke oppgitt – sjekk WISEflow/Studentweb). Fullføres H26.', krav:'Bekreft innleveringsfrist og oppmelding i Studentweb/Canvas.', viktig:true,
       url:'' },
+    { kat:'Online med faste direkteaktiviteter', sem:'V27', uni:'UiB', kode:'PED321', navn:'Pedagogisk filosofi', stp:15,
+      form:'Nettbasert deltid med digitale samlinger. Datoer og klokkeslett er ikke publisert på emnesiden, timeplanen ligger i egen lenke. Litteraturlista skal være klar innen 1.1 (ca. 1000 sider).',
+      vurdering:'Hjemmeeksamen over 14 dager, karakter A–F. Eksamensdato for våren 2027 er ikke publisert.', krav:'Obligatoriske arbeidsoppgaver underveis i semesteret (ikke nærmere spesifisert på emnesiden).', viktig:true,
+      url:'https://www4.uib.no/studier/emner/ped321' },
+    { kat:'Online med faste direkteaktiviteter', sem:'V27', uni:'HVL', kode:'MARE530', navn:'Leadership in Rehabilitation', stp:15,
+      form:'Online med synkrone økter, asynkrone aktiviteter, individuelt arbeid og teamarbeid, veiledning og feedback. Emneansvarlig: Michel D. Landry. Innpass-søknad for emnet sendes etter FHA851; faller emnet bort ved innvilget innpass.',
+      vurdering:'Muntlig eksamen, 30 minutter, karakter A–F. Eksamensdato ikke publisert.', krav:'Deltakelse i 75 % av asynkrone diskusjoner/aktiviteter, talenotater til muntlig eksamen (500 ord ±10 %), teampresentasjon, team- og individuell feedback (500 ord ±10 %).', viktig:true,
+      url:'https://hvl.no/en/studies-at-hvl/study-programmes/courses/MARE530' },
+    { kat:'Online med faste direkteaktiviteter', sem:'V27', uni:'HVL', kode:'MS1-323', navn:'Samhandling – brukar og profesjonell hjelpar', stp:15,
+      form:'All undervisning er digital. Samlinger med forelesninger, gruppearbeid og seminar med fremlegg. Emneansvarlig: Heine Tønnesen Vestvik. Samlingsdatoer for våren er ikke publisert på emnesiden.',
+      vurdering:'Individuell oppgave med selvvalgt problemstilling, 3000 ord ±10 %, karakter A–F. Innleveringsfrist for våren 2027 er ikke publisert (emnesiden viser høstens frist 11.12.2026).', krav:'Gruppetekst på minst 1500 ord innen frist, og deltakelse på seminar med fremlegg, medstudentrespons og feedback fra lærer.', viktig:true,
+      url:'https://www.hvl.no/studier/studieprogram/emne/MS1-323' },
+    { kat:'Online med faste direkteaktiviteter', sem:'V27', uni:'HVL', kode:'ERN852', navn:'Kosthold og kommunikasjon', stp:15,
+      form:'Heldigitalt: digitale samlinger, selvstendig arbeid med faglitteratur, gruppearbeid og veiledning i grupper. Emneansvarlig: Iselin T. Vildmyren. Samlingsdatoer ikke publisert på emnesiden.',
+      vurdering:'Muntlig eksamen, 20 minutter, karakter A–F, ingen hjelpemidler. Eksamensdato ikke publisert.', krav:'80 % fremmøte på undervisning knyttet til obligatoriske læringsaktiviteter. Innledende kvalifikasjonstest om grunnleggende ernæring og refleksjonsoppgave om kostholdskommunikasjon. To gruppeoppgaver som presenteres på påfølgende samling. Alt godkjent senest 2 uker før eksamen.', viktig:true,
+      url:'https://www.hvl.no/studier/studieprogram/emne/ERN852' },
+    { kat:'Online med faste direkteaktiviteter', sem:'V27', uni:'HVL', kode:'FHA852', navn:'Verktøy og metoder i systematisk folkehelsearbeid', stp:15,
+      form:'Heldigitalt: digitale samlinger, selvstendig arbeid, arbeidsoppdrag knyttet til egen praksis, digitalt gruppearbeid og veiledning. Emneansvarlig: Ellen Eimhjellen Blom. Samlingsdatoer ikke publisert på emnesiden.',
+      vurdering:'Skriftlig individuell oppgave med egen eller gitt problemstilling fra praksisfeltet, bestått/ikke bestått, alle hjelpemidler. Frist ikke publisert.', krav:'Mindre individuelle øvingsoppgaver mellom samlingene, som presenteres på samlinger og drøftes i grupper. Godkjent senest 2 uker før eksamen.', viktig:true,
+      url:'https://www.hvl.no/studier/studieprogram/emne/FHA852' },
+    { kat:'Online med faste direkteaktiviteter', sem:'V27', uni:'HiØF', kode:'SPESPED102', navn:'Lærevansker og spesialpedagogiske behov i et system- og individperspektiv', stp:15,
+      form:'Digitalt, én synkron kveldsundervisning per uke (tidspunkt ikke publisert). Forventet innsats 20 t/uke. Emneansvarlige: Line Børtveit og Silje Kathinka Erichsen.',
+      vurdering:'Individuell muntlig eksamen, ca. 30 minutter, digitalt, karakter A–F. Tidspunkt ikke publisert.', krav:'Min. 70 % dokumentert deltakelse i timeplanlagte aktiviteter og gruppesamlinger, og en individuell muntlig presentasjon. Alt godkjent senest 3 uker før eksamen.', viktig:true,
+      url:'https://www.hiof.no/studier/emner/lusp/pil/2027/var/spesped102.html' },
+    { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'Nord', kode:'MOH7002', navn:'Ernæring 2', stp:15,
+      form:'Nettbasert, mest asynkront i Canvas med fast modulrekkefølge. To digitale økter i semesteret, ikke obligatoriske. Emneansvarlig: Kari Tande-Nilsen.',
+      vurdering:'Sammensatt: mappe med to innleveringer (30 %) og individuell hjemmeeksamen over 7 dager (70 %). Begge må bestås. Karakter A–F. Datoer ikke publisert.', krav:'Ingen egne arbeidskrav utover de to mappeinnleveringene.', viktig:false,
+      url:'https://www.nord.no/studier/emner/moh7002' },
+    { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'UiS', kode:'SEL120', navn:'Emosjonell læring i skolen', stp:5,
+      form:'Søknad registrert (frist 31.12.2026), opptak ikke bekreftet. Emnesiden hos UiS lot seg ikke hente 12.12.2026, så form er ikke sjekket.',
+      vurdering:'Ikke sjekket. SEL110 og UTA130 i samme serie hadde 5-dagers hjemmeeksamen, 1500 ord, bestått/ikke bestått.', krav:'Ikke sjekket.', viktig:false,
+      url:'' },
+    { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'UiS', kode:'SEL130', navn:'Implementering av sosial og emosjonell læring', stp:5,
+      form:'Søknad registrert (frist 10.1.2027), opptak ikke bekreftet. Emnesiden hos UiS lot seg ikke hente 12.12.2026, så form er ikke sjekket.',
+      vurdering:'Ikke sjekket. SEL110 og UTA130 i samme serie hadde 5-dagers hjemmeeksamen, 1500 ord, bestått/ikke bestått.', krav:'Ikke sjekket.', viktig:false,
+      url:'' },
+    { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'NIH', kode:'THP112', navn:'Ernæring i idrett', stp:5,
+      form:'Helt nettbasert, organisert i moduler med digitale forelesninger, oppgaver og tekster. Hver modul avsluttes med obligatorisk quiz. Emneansvarlig: Kristin Lundanes Jonvik. Oppstartsdato ikke publisert.',
+      vurdering:'To deler, begge bestått/ikke bestått: individuell flervalgseksamen og videopresentasjon på 5–7 minutter om et tema fra en av modulene. Dato ikke publisert.', krav:'Alle modulquizer bestått med minst 80 % riktig, og medstudentvurdering av en kasusrapport.', viktig:false,
+      url:'https://www.nih.no/studier/emner/2027/var/thp112.html' },
     { kat:'Vår 2027: Sverige', sem:'V27', uni:'Umeå', kode:'2IP039', navn:'Magisterkurs i idrottspedagogik', stp:30,
       form:'Helt på distanse, 100 %, 18.1–6.6.2027. Ingen fysiske treff og ingen faste tider ifølge velkomstinformasjonen. Kursplanen nevner synkrone innslag, og flere eksamensdeler er muntlige. Canvas etter registrering.',
       vurdering:'Modul 1 (15 hp): individuell forskningsplan skriftlig og muntlig (U, G), skriftlig seminar (U, G), refleksjonsoppgave skriftlig og muntlig (U, G, VG). Modul 2 (15 hp): magisteruppsats (U, G, VG) og muntlig og skriftlig opposisjonsseminar (U, G).',
@@ -1118,7 +1164,7 @@ const DATA = {
         { kode:'MARE530', navn:'Leadership in Rehabilitation', inst:'HVL', stp:15, status:'plan' },
         { kode:'MS1-323', navn:'Samhandling – brukar og profesjonell hjelpar', inst:'HVL', stp:15, status:'plan' },
         { kode:'ERN852', navn:'Kosthald og kommunikasjon', inst:'HVL', stp:15, status:'plan' },
-        { kode:'SPESPED-1B', navn:'Spesialpedagogikk 1 – emne 2', inst:'HiØF', stp:15, status:'plan' },
+        { kode:'SPESPED102', navn:'Lærevansker og spesialpedagogiske behov i et system- og individperspektiv (Spesialpedagogikk 1, emne 2)', inst:'HiØF', stp:15, status:'plan' },
         { kode:'MOH7002', navn:'Ernæring 2', inst:'Nord', stp:15, status:'plan' },
         { kode:'SEL120', navn:'Emosjonell læring i skolen', inst:'UiS', stp:5, status:'sokt', notat:'Søknad registrert; frist 31.12.2026' },
         { kode:'SEL130', navn:'Implementering av sosial og emosjonell læring', inst:'UiS', stp:5, status:'sokt', notat:'Søknad registrert; frist 10.1.2027' },
@@ -1273,8 +1319,8 @@ const DATA = {
 const UKEDAG = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 const MND = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 const MS_DAG = 86400000;
-const UNIS = ['USN','Nord','Volda','HiØF','HVL','NIH','UiS','UiB','UiT','Umeå','Linné'];
-const H26_EMNER = DATA.EMNER.filter(e => e.sem !== 'V27');  /* v99: vår 2027-emner teller ikke i H26-tall */
+const UNIS_ALLE = ['USN','Nord','Volda','HiØF','HVL','NIH','UiS','UiB','UiT','Umeå','Linné'];
+let UNIS = UNIS_ALLE.slice();
 const KODE_TIL_UNI = {}; DATA.EMNER.forEach(e => KODE_TIL_UNI[e.kode] = e.uni);
 
 let VIEW = 'kal', UNI = 'ALLE', FAG = 'ALLE', VIS_PASSERT = false, TZ_SONE = 'UAE';
@@ -1329,7 +1375,25 @@ function nedtelling(e){
 const TYPELABEL = { fysisk:'Fysisk', digital:'Digitalt', frist:'Frist', eksamen:'Eksamen', info:'Info' };
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-const hendelser = [...DATA.HENDELSER].sort((a,b) => a.start.localeCompare(b.start));
+/* ---------- SEMESTERBRYTER (v100): H26 / V27 – alt i appen følger valgt semester ---------- */
+const SEM_NAVN = { H26:'Høst 2026', V27:'Vår 2027' };
+const EMNER_ALLE = DATA.EMNER.slice(), PENSUM_ALLE = (DATA.PENSUM || []).slice(), BETALING_ALLE = (DATA.BETALING || []).slice();
+const HEND_ALLE = [...DATA.HENDELSER].sort((a,b) => a.start.localeCompare(b.start));
+const KODE_SEM = {}; EMNER_ALLE.forEach(e => KODE_SEM[e.kode] = e.sem || 'H26');
+let SEM = (function(){ try { const v = localStorage.getItem('dash-sem'); return SEM_NAVN[v] ? v : 'H26'; } catch(e){ return 'H26'; } })();
+let hendelser = HEND_ALLE;
+function hendISem(e, sem){ const kjente = e.koder.filter(k => KODE_SEM[k]); return kjente.length ? kjente.some(k => KODE_SEM[k] === sem) : sem === 'H26'; }
+function settSem(sem){
+  SEM = SEM_NAVN[sem] ? sem : 'H26';
+  DATA.EMNER = EMNER_ALLE.filter(e => (e.sem || 'H26') === SEM);
+  const koder = new Set(DATA.EMNER.map(e => e.kode));
+  DATA.PENSUM = PENSUM_ALLE.filter(p => koder.has(p.kode));
+  DATA.BETALING = SEM === 'H26' ? BETALING_ALLE : [];
+  hendelser = HEND_ALLE.filter(e => hendISem(e, SEM));
+  UNIS = UNIS_ALLE.filter(u => DATA.EMNER.some(e => e.uni === u));
+  try { localStorage.setItem('dash-sem', SEM); } catch(e){}
+}
+settSem(SEM);
 
 function passerUniFag(koder){
   if (UNI !== 'ALLE' && !koder.some(k => KODE_TIL_UNI[k] === UNI)) return false;
@@ -1588,7 +1652,7 @@ let PEN_KODE = null;
 function penKey(kode, i){ return 'PEN-' + kode + '-' + i; }
 function byggPensum(){
   const c = document.getElementById('pensum-innhold');
-  if (!DATA.PENSUM || !DATA.PENSUM.length){ c.innerHTML = '<p class="tom">Ingen pensumdata.</p>'; return; }
+  if (!DATA.PENSUM || !DATA.PENSUM.length){ c.innerHTML = '<p class="tom">Ingen pensumlister er lagt inn for ' + SEM_NAVN[SEM].toLowerCase() + ' ennå.</p>'; return; }
   if (!PEN_KODE || !DATA.PENSUM.some(p => p.kode === PEN_KODE)) PEN_KODE = DATA.PENSUM[0].kode;
   const st = akState();
   const teller = p => { let idx = 0, tot = 0, lest = 0; p.seksjoner.forEach(s => s.items.forEach(() => { tot++; if (st[penKey(p.kode, idx)]) lest++; idx++; })); return { tot, lest }; };
@@ -1737,6 +1801,16 @@ const AK = {
   'SPM105': ['Modul 1: Arbeidskrav 1 – frist 25.9 kl. 16 (levert)','Modul 2: Arbeidskrav 2 – frist 2.10 kl. 16 (levert)','Modul 3: Arbeidskrav 3 (levert)','Modul 4: Arbeidskrav 4 (levert)','Modul 5: Arbeidskrav 5 (levert)','Modul 6: Arbeidskrav 6 (levert)','3-ukers hjemmeeksamen (27.11 → 18.12 kl. 14)','Levering «Litt om meg selv» (frist 11.9, godkjenning 19.11)','Modul 0: avslutningsoppgave/interessentøvelse (frist 1.10!)','Quiz om plagiat og KI (frist 18.12 kl. 14.30)'],
   'SPM120': ['Modul 1','Modul 2','Modul 3','4-timers hjemmeeksamen man 7.12 kl. 10–14 (norsk tid)'],
   'UTA130': ['Frivillig livesamling','5-dagers hjemmeeksamen 19.–23.10 (1500 ord ±10 %)'],
+  'PED321': ['Sjekk timeplan og litteraturliste (klar innen 1.1)','Obligatoriske arbeidsoppgaver underveis','Hjemmeeksamen over 14 dager'],
+  'MARE530': ['Avklar innpass-søknaden','Deltakelse i 75 % av asynkrone diskusjoner/aktiviteter','Talenotater til muntlig eksamen (500 ord ±10 %)','Teampresentasjon','Team- og individuell feedback (500 ord ±10 %)','Muntlig eksamen (30 min)'],
+  'MS1-323': ['Gruppetekst på minst 1500 ord','Seminar med fremlegg og medstudentrespons','Individuell oppgave (3000 ord ±10 %)'],
+  'ERN852': ['Kvalifikasjonstest om grunnleggende ernæring','Refleksjonsoppgave om kostholdskommunikasjon','Gruppeoppgave 1 med presentasjon','Gruppeoppgave 2 med presentasjon','80 % fremmøte på obligatorisk undervisning','Muntlig eksamen (20 min)'],
+  'FHA852': ['Individuelle øvingsoppgaver mellom samlingene','Presentasjon av øvingsoppgaver på samling','Skriftlig individuell oppgave'],
+  'SPESPED102': ['Min. 70 % deltakelse i timeplanlagte aktiviteter','Individuell muntlig presentasjon','Muntlig eksamen (ca. 30 min, digitalt)'],
+  'MOH7002': ['Mappeinnlevering 1','Mappeinnlevering 2','Hjemmeeksamen (7 dager)'],
+  'SEL120': ['Opptak bekreftet','Eksamen'],
+  'SEL130': ['Opptak bekreftet','Eksamen'],
+  'THP112': ['Alle modulquizer bestått (minst 80 %)','Medstudentvurdering av kasusrapport','Flervalgseksamen','Videopresentasjon (5–7 min)'],
   '2IP039': ['Aktiver Umu-id og MFA','Registrer i Ladok via Studentwebben (11.–19.1.2027)','Logg inn i Canvas','Modul 1: individuell forskningsplan (skriftlig og muntlig)','Modul 1: skriftlig seminar','Modul 1: refleksjonsoppgave (skriftlig og muntlig)','Modul 2: magisteruppsats levert','Modul 2: opposisjonsseminar (muntlig og skriftlig)'],
   '5IV31E': ['Hent studentkonto på account.lnu.se (tidligst 25.12.2026)','Registrer i Ladok (11.–18.1.2027)','Finn kursrommet i Moodle','Avklar tema og veileder med kursansvarlig','Planleggingsseminar (obligatorisk)','Oppgaven levert','Redovisningsseminar: forsvar av egen oppgave','Muntlig opposisjon på en annens oppgave'],
   'MASTER': ['Avtale veiledningsplan','Bekrefte innleveringsfrist (Studentweb/Canvas) – bekreftet: 20.11','Innlevering av masteroppgave 20.11.2026'],
@@ -1852,7 +1926,7 @@ const INST_CANVAS = {'HVL':'https://hvl.instructure.com','NIH':'https://nih.inst
 const STUDWEB='https://fsweb.no/studentweb/';
 const WISEFLOW='https://europe.wiseflow.net';
 const LEGANTO_URL={'PED323':'https://bibsys-d.alma.exlibrisgroup.com/leganto/public/47BIBSYS_UBB/lists/14836424180002207?auth=SAML','SPM105':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3797932400002238?auth=SAML','SPM106':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750272930002238?auth=SAML','KR\u00d8101':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750259530002238?auth=SAML','FAF100':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750246320002238?auth=SAML','THP112':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750273430002238?auth=SAML','ERN851':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11603964780002221?auth=SAML','FHS8202':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11470342480002221?auth=SAML','MARE510':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11470487250002221?auth=SAML','MARE520':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11470488740002221?auth=SAML','MSH-SH4100':'https://bibsys-ua.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIT/lists/10936757550002210?auth=SAML','SPESPED101':'https://bibsys-uc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIO/lists/7345688610002218?auth=SAML'};
-const KONTAKT={'5IV31E':['Haris Pojskic','haris.pojskic@lnu.se'],'2IP039':['Studieveileder, Pedagogiska institutionen','info.pedag@umu.se'],'ERN851':['Bodil Bj\u00f8rndal','bodil.bjorndal@hvl.no'],'FHS8202':['Bente Kvilhaugsvik','bente.kvilhaugsvik@hvl.no'],'MARE510':['Djenana Jalovcic','djenana.jalovcic@hvl.no'],'MARE520':['Hanne Kristin Tuntland','Hanne.Kristin.Tuntland@hvl.no'],'KR\u00d8100':['Petter Erik Leirhaug','petterel@nih.no'],'FAF100':['Niels (programleder), Marte og Thea (undervisningsteam)',''],'THP112':['Kristin Lundanes Jonvik (emneansvarlig) \u00b7 forum: Linn C. Risvang',''],'MOH7001':['Kari Tande-Nilsen','kari.tande-nilsen@nord.no'],'FHA851':['Ingrid Laukeland Djupegot (underviser)',''],'PED323':['Helene Marie Kjærgård Eide (emneansvarlig) · studieveileder Jeanett Svihus','info.psyfa@uib.no'],'MIK-1017':['Institutt for informatikk (UiT)','ifi.mik-1017@nt.uit.no'],'MIK-1025':['Institutt for arkeologi, historie og religionsvitenskap (UiT)','hsl-instadm@uit.no'],'SPESPED101':['Silje Kathinka Erichsen og Line Børtveit (emneansvarlige)','']};
+const KONTAKT={'MARE530':['Michel D. Landry',''],'MS1-323':['Heine Tønnesen Vestvik',''],'ERN852':['Iselin T. Vildmyren',''],'FHA852':['Ellen Eimhjellen Blom',''],'SPESPED102':['Line Børtveit og Silje Kathinka Erichsen',''],'MOH7002':['Kari Tande-Nilsen',''],'THP112':['Kristin Lundanes Jonvik',''],'5IV31E':['Haris Pojskic','haris.pojskic@lnu.se'],'2IP039':['Studieveileder, Pedagogiska institutionen','info.pedag@umu.se'],'ERN851':['Bodil Bj\u00f8rndal','bodil.bjorndal@hvl.no'],'FHS8202':['Bente Kvilhaugsvik','bente.kvilhaugsvik@hvl.no'],'MARE510':['Djenana Jalovcic','djenana.jalovcic@hvl.no'],'MARE520':['Hanne Kristin Tuntland','Hanne.Kristin.Tuntland@hvl.no'],'KR\u00d8100':['Petter Erik Leirhaug','petterel@nih.no'],'FAF100':['Niels (programleder), Marte og Thea (undervisningsteam)',''],'THP112':['Kristin Lundanes Jonvik (emneansvarlig) \u00b7 forum: Linn C. Risvang',''],'MOH7001':['Kari Tande-Nilsen','kari.tande-nilsen@nord.no'],'FHA851':['Ingrid Laukeland Djupegot (underviser)',''],'PED323':['Helene Marie Kjærgård Eide (emneansvarlig) · studieveileder Jeanett Svihus','info.psyfa@uib.no'],'MIK-1017':['Institutt for informatikk (UiT)','ifi.mik-1017@nt.uit.no'],'MIK-1025':['Institutt for arkeologi, historie og religionsvitenskap (UiT)','hsl-instadm@uit.no'],'SPESPED101':['Silje Kathinka Erichsen og Line Børtveit (emneansvarlige)','']};
 function lenkeChip(url,label){ return url ? '<a class="lenke-chip" href="'+url+'" target="_blank" rel="noopener">'+label+' \u2197</a>' : ''; }
 function lenkerHTML(e){ const chips=(e.lenker ? [lenkeChip(e.url,'Emneside')].concat(e.lenker.map(l=>lenkeChip(l[0],l[1]))) : [ lenkeChip(e.url,'Emneside'), lenkeChip(INST_CANVAS[e.uni]||'','Canvas'), lenkeChip(LEGANTO_URL[e.kode]||'','Leganto'), lenkeChip(STUDWEB,'Studentweb'), lenkeChip(WISEFLOW,'WISEflow') ]).filter(Boolean).join(''); return chips ? '<div class="drow"><span class="k">Lenker</span><div class="lenke-rad">'+chips+'</div></div>' : ''; }
 function kontaktHTML(e){ const k=KONTAKT[e.kode]; if(!k) return ''; const navn=esc(k[0]); const ep=k[1]; return '<div class="drow"><span class="k">Emneansvarlig</span>'+(ep ? '<a href="mailto:'+ep+'">'+navn+' \u00b7 '+ep+'</a>' : navn)+'</div>'; }
@@ -2084,7 +2158,7 @@ function byggPlan(){
   // Vår 2026 hentes automatisk fra fullførte resultater, så listene alltid stemmer overens
   const v26 = DATA.UTDANNING.EMNER.filter(e => e.t === '2026 Vår')
     .map(e => ({ kode:e.k, navn:e.n, inst:e.i, stp:e.s, status:'fullfort', kar:e.kar }));
-  const h26 = H26_EMNER.map(e => { const res = DATA.UTDANNING.EMNER.find(x => x.k === e.kode && x.t === '2026 Høst'); return res ? { kode:e.kode, navn:res.n, inst:e.uni, stp:e.stp, status:'fullfort', kar:res.kar } : { kode:e.kode, navn:e.navn, inst:e.uni, stp:e.stp, status:'paagaar' }; });
+  const h26 = EMNER_ALLE.filter(e => (e.sem || 'H26') === 'H26').map(e => { const res = DATA.UTDANNING.EMNER.find(x => x.k === e.kode && x.t === '2026 Høst'); return res ? { kode:e.kode, navn:res.n, inst:e.uni, stp:e.stp, status:'fullfort', kar:res.kar } : { kode:e.kode, navn:e.navn, inst:e.uni, stp:e.stp, status:'paagaar' }; });
   const alleSemestre = [
     { id:'V26', navn:'Vår 2026 – fullført', emner:v26 },
     { id:'H26', navn:'Høst 2026 – pågår', emner:h26 },
@@ -2266,7 +2340,7 @@ function byggEksKalender(){
   html += '</div>';
   const har = new Set(hendelser.filter(erEks).flatMap(e => e.koder));
   const EKAL_UNNTAK = ['MSH-SH4100']; // eksamen = oppgaven som skrives gjennom semesteret, ingen egen dato (Åsmund 15.9)
-  const mangler = H26_EMNER.filter(e => !har.has(e.kode) && !ferdig.has(e.kode) && !EKAL_UNNTAK.includes(e.kode) && passerUniFag([e.kode])).map(e => e.kode);
+  const mangler = DATA.EMNER.filter(e => !har.has(e.kode) && !ferdig.has(e.kode) && !EKAL_UNNTAK.includes(e.kode) && passerUniFag([e.kode])).map(e => e.kode);
   if (mangler.length) html += '<p class="ekal-mangler">Mangler eksamensdato: ' + mangler.map(esc).join(' · ') + '</p>';
   c.innerHTML = html;
 }
@@ -2274,7 +2348,7 @@ function byggEksKalender(){
    Visninger: liste per måned, kalender, per institusjon. Filtre: eksamensform og institusjon.
    «Ferdig» = evSetFerdig (synkes). «Skjul» = EKSHID-<evKey> i samme synklager. UI-valg lagres lokalt. */
 const EKS_FORMER = { muntlig:'Muntlig', hjemme:'Hjemmeeksamen', innlevering:'Innlevering/mappe', flervalg:'Flervalg' };
-const EKS_KAR = { 'MARE510':'A-F','MARE520':'A-F','ERN851':'A-F','PED323':'A-F','MOH7001':'A-F','FHA851':'Bestått/ikke bestått','KRØ100':'Bestått/ikke bestått','SEL110':'Bestått/ikke bestått','UTA130':'Bestått/ikke bestått','MIK-1017':'Bestått/ikke bestått','MIK-1025':'Bestått/ikke bestått','MIK-1005':'Bestått/ikke bestått','IDR1048':'A-F','IDR1050':'A-F','IDR1051':'A-F','IKF108':'A-F','SPESPED101':'A-F','SPM105':'A-F','SPM120':'A-F','MASTER':'A-F','FAF100':'Bestått/ikke bestått','KRØ101':'Bestått/ikke bestått','MSH-SH4100':'Bestått/ikke bestått' };
+const EKS_KAR = { 'PED321':'A-F','MARE530':'A-F','MS1-323':'A-F','ERN852':'A-F','FHA852':'Bestått/ikke bestått','SPESPED102':'A-F','MOH7002':'A-F','THP112':'Bestått/ikke bestått','2IP039':'U/G/VG','5IV31E':'U/G/VG','MARE510':'A-F','MARE520':'A-F','ERN851':'A-F','PED323':'A-F','MOH7001':'A-F','FHA851':'Bestått/ikke bestått','KRØ100':'Bestått/ikke bestått','SEL110':'Bestått/ikke bestått','UTA130':'Bestått/ikke bestått','MIK-1017':'Bestått/ikke bestått','MIK-1025':'Bestått/ikke bestått','MIK-1005':'Bestått/ikke bestått','IDR1048':'A-F','IDR1050':'A-F','IDR1051':'A-F','IKF108':'A-F','SPESPED101':'A-F','SPM105':'A-F','SPM120':'A-F','MASTER':'A-F','FAF100':'Bestått/ikke bestått','KRØ101':'Bestått/ikke bestått','MSH-SH4100':'Bestått/ikke bestått' };
 let EKSUI = (function(){ try{ return Object.assign({ view:'liste', form:[], uni:[], visFerdig:false, visPassert:true, visSkjult:false, detaljer:false }, JSON.parse(localStorage.getItem('dash-eks-ui') || '{}')); }catch(e){ return { view:'liste', form:[], uni:[], visFerdig:false, visPassert:true, visSkjult:false, detaljer:false }; } })();
 function eksUiLagre(){ try{ localStorage.setItem('dash-eks-ui', JSON.stringify(EKSUI)); }catch(e){} }
 function eksForm(e){
@@ -2355,7 +2429,7 @@ function emneFerdigStp(x, alle){
   return ev.length > 0 && ev.every(eksErFerdig);
 }
 function eksStpPanel(alle){
-  const em = H26_EMNER.map(x => ({ x, ok: emneFerdigStp(x, alle) }));
+  const em = DATA.EMNER.map(x => ({ x, ok: emneFerdigStp(x, alle) }));
   const tot = em.reduce((a, o) => a + o.x.stp, 0), ferdig = em.filter(o => o.ok).reduce((a, o) => a + o.x.stp, 0);
   const f = v => String(v).replace('.', ',');
   const pst = tot ? Math.round(ferdig / tot * 100) : 0;
@@ -2391,7 +2465,7 @@ function byggEksOversikt(){
   const skjulte = alle.filter(eksErSkjult);
   if (skjulte.length && !EKSUI.visSkjult) h += '<p class="eo-skjultlinje">Skjult: ' + skjulte.map(e => '<button class="eo-btn" data-eo-hide="' + idx.get(e) + '">' + esc(e.koder.join('/')) + ' · ' + eksDato(e) + ' ✕</button>').join(' ') + '</p>';
   const har = new Set(alle.flatMap(e => e.koder)), EKAL_UNNTAK = ['MSH-SH4100'];
-  const mangler = H26_EMNER.filter(e => !har.has(e.kode) && !/FULLFØRT/i.test(e.navn) && !EKAL_UNNTAK.includes(e.kode)).map(e => e.kode);
+  const mangler = DATA.EMNER.filter(e => !har.has(e.kode) && !/FULLFØRT/i.test(e.navn) && !EKAL_UNNTAK.includes(e.kode)).map(e => e.kode);
   if (mangler.length) h += '<p class="eo-mangler">Mangler eksamensdato: ' + mangler.map(esc).join(' · ') + '</p>';
   c.innerHTML = h;
   c.onclick = ev => {
@@ -2414,6 +2488,7 @@ function byggEksOversikt(){
 }
 
 function oppdater(){
+  byggHmeta();
   byggChips();
   byggKpi();
   byggBetaling();
@@ -2436,8 +2511,8 @@ function oppdater(){
     synlige: synlige().length,
     oblig: hendelser.filter(erOblig).length,
     eks: hendelser.filter(erEks).length,
-    emner: H26_EMNER.length,
-    stp: H26_EMNER.reduce((s,e) => s + e.stp, 0),
+    emner: DATA.EMNER.length,
+    stp: DATA.EMNER.reduce((s,e) => s + e.stp, 0),
     venter: DATA.VENTER.length,
     utdEmner: DATA.UTDANNING.EMNER.length,
     utdStp: DATA.UTDANNING.EMNER.reduce((s,e) => s + e.s, 0),
@@ -2448,13 +2523,19 @@ function oppdater(){
   };
 }
 
-function init(){
+function byggHmeta(){
   document.getElementById('hmeta').textContent =
     'Oppdatert ' + DATA.oppdatert +
-    ' · H26: ' + H26_EMNER.length + ' emner / ' + H26_EMNER.reduce((s,e) => s + e.stp, 0) + ' stp' +
+    ' · ' + SEM + ': ' + DATA.EMNER.length + ' emner / ' + DATA.EMNER.reduce((s,e) => s + e.stp, 0) + ' stp' +
     ' · fullført: ' + Math.round(DATA.UTDANNING.EMNER.reduce((s,e) => s + e.s, 0)) + ' stp' +
     ' · plan → vår 2030';
+  document.querySelectorAll('#semsw button').forEach(b => b.classList.toggle('aktiv', b.dataset.sem === SEM));
+}
+function init(){
   last();
+  if (!DATA.EMNER.some(e => e.kode === FAG)) FAG = 'ALLE';
+  if (!UNIS.includes(UNI)) UNI = 'ALLE';
+  document.querySelectorAll('#semsw button').forEach(b => b.onclick = () => { if (b.dataset.sem === SEM) return; settSem(b.dataset.sem); UNI = 'ALLE'; FAG = 'ALLE'; oppdater(); });
   document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => { VIEW = b.dataset.view; visView(); lagre(); });
   document.getElementById('modal-bak').addEventListener('click', ev => { if (ev.target.id === 'modal-bak') lukkInfo(); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') lukkInfo(); });
