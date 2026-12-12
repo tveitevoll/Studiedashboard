@@ -373,6 +373,41 @@
 .eo-irow.eo-done{background:#E4E6D8;border-radius:6px;padding:6px 4px 4px}
 @media (max-width:560px){.eo-kort{grid-template-columns:auto 1fr}.eo-acts{grid-column:1/-1;flex-direction:row;justify-content:flex-end}.eo-day{min-height:46px}.eo-ev{font-size:10px}}
 
+/* ---------- SVERIGE-FANEN (v98) ---------- */
+.sv{font-size:15px;line-height:1.45;color:var(--tekst)}
+.sv .sv-intro{margin:0 0 10px;color:var(--dus);font-size:13.5px}
+.sv .sv-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sv .sv-nav a{background:var(--brun);color:#fff;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.sv .sv-sek{background:var(--kort);border:1px solid var(--kant);border-radius:12px;padding:14px 16px 16px;margin:0 0 14px;scroll-margin-top:120px}
+.sv h2{margin:0 0 10px;color:var(--mork);font-size:19px;border-bottom:2px solid var(--brun);padding-bottom:5px}
+.sv h3{margin:14px 0 6px;color:var(--mork);font-size:16px}
+.sv h4{margin:12px 0 4px;color:var(--brun);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.sv p{margin:6px 0}
+.sv ul{margin:6px 0 6px 20px}
+.sv li{margin:3px 0}
+.sv a{color:#6B4F2A}
+.sv table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+.sv th{background:var(--brun);color:#fff;text-align:left;padding:7px 9px;font-weight:600}
+.sv td{padding:7px 9px;border-bottom:1px solid var(--kant);vertical-align:top}
+.sv tr:nth-child(even) td{background:var(--krem)}
+.sv .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sv .kort{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 6px}
+.sv .kort div{background:var(--krem);border-left:5px solid var(--brun);padding:9px 12px;border-radius:4px}
+.sv .kort b{display:block;font-size:18px;color:var(--mork)}
+.sv .kort span{font-size:12.5px}
+.sv .ok{color:#5E7A55;font-weight:700}
+.sv .obs{color:#A8642A;font-weight:700}
+.sv .merk{background:#FBF1E2;border-left:5px solid #A8642A;padding:9px 12px;border-radius:4px;margin:10px 0}
+.sv .sjekk label{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-bottom:1px solid var(--kant);cursor:pointer}
+.sv .sjekk input{margin-top:4px;width:17px;height:17px;accent-color:var(--brun);flex:none}
+.sv .sjekk .naar{display:block;font-weight:700;color:var(--mork)}
+.sv .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;color:#fff;background:var(--brun);margin-right:6px}
+.sv .tag.u{background:#5B6F86}.sv .tag.l{background:#8A5A44}
+.sv .ref p{padding-left:2em;text-indent:-2em;margin:5px 0}
+.sv .liten{font-size:12.5px;color:var(--dus)}
+.sv .tscroll,.sv .sv-sek{overflow-x:auto}
+@media(max-width:860px){.sv .grid{grid-template-columns:1fr}.sv .kort{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -390,6 +425,7 @@
     <button class="tab" data-view="emner">Emner</button>
     <button class="tab" data-view="pensum">Pensum</button>
     <button class="tab" data-view="snarveier">Snarveier</button>
+    <button class="tab" data-view="sverige">Sverige</button>
     <button class="tab" data-view="plan">Plan</button>
     <button class="tab" data-view="utd">Utdanning</button>
   </div>
@@ -412,6 +448,290 @@
   <section id="v-pensum" class="view"><div id="pensum-innhold"></div></section>
   <section id="v-arbeidskrav" class="view"><div id="ak-fig"></div></section>
   <section id="v-snarveier" class="view"><div id="snar-fig"></div></section>
+
+  <section id="v-sverige" class="view"><div class="sv">
+<div class="secttl">Sverige våren 2027: Umeå og Linné</div>
+<p class="sv-intro">Magisterkurs i idrottspedagogik (30 hp) og Självständigt arbete (Master) i idrottsvetenskap (15 hp). Status per 12. desember 2026.</p>
+<div class="sv-nav"><a href="#sv-status">Status</a><a href="#sv-sjekk">Sjekkliste</a><a href="#sv-datoer">Datoer</a><a href="#sv-umea">Umeå</a><a href="#sv-linne">Linné</a><a href="#sv-grad">Gradsplan</a><a href="#sv-apent">Åpne spørsmål</a><a href="#sv-kontakt">Kontakter</a><a href="#sv-kilder">Kilder</a></div>
+
+
+<div class="sv-sek" id="sv-status">
+<h2>Status</h2>
+<div class="kort">
+<div><b>Antatt, svart ja</b><span>Begge kursene, antagning.se 12.12.2026</span></div>
+<div><b>45 hp</b><span>30 hp Umeå + 15 hp Linné. Maksgrensen er 45 hp.</span></div>
+<div><b>18. januar 2027</b><span>Kursstart begge, uke 3. Slutt uke 22 (6. juni).</span></div>
+<div><b>11. til 19. januar</b><span>Registrering. Uten registrering mister jeg plassen.</span></div>
+</div>
+<table>
+<tr><th style="width:22%"></th><th style="width:39%">Umeå universitet</th><th>Linnéuniversitetet</th></tr>
+<tr><td><b>Kurs</b></td><td>Magisterkurs i idrottspedagogik, 30 hp</td><td>Självständigt arbete (Master) i idrottsvetenskap, 15 hp</td></tr>
+<tr><td><b>Koder</b></td><td>2IP039, UMU-20004</td><td>5IV31E, LNU-16043</td></tr>
+<tr><td><b>Opptak</b></td><td><span class="ok">Antatt</span>, svart ja. Urvalsgruppe sen anmälan, meritverdi 997 av 999. Innvilget unntak fra minst ett særskilt opptakskrav (gjelder dette kurset, denne terminen).</td><td><span class="ok">Antatt</span>, svart ja. Urvalsgruppe sen anmälan.</td></tr>
+<tr><td><b>Fart og form</b></td><td>100 %, distanse, 0 treff. Undervisningstid «blandade tider».</td><td>50 %, distanse, 0 treff. Ingen timeplanlagt undervisning.</td></tr>
+<tr><td><b>Periode</b></td><td>18.1 til 6.6.2027 (uke 3 til 22)</td><td>18.1 til 6.6.2027 (uke 3 til 22)</td></tr>
+<tr><td><b>Nivå og språk</b></td><td>Avansert nivå. Undervisningsspråk svensk.</td><td>Avansert nivå (A2E). Undervisningsspråk svensk. Oppgaven kan skrives på svensk eller engelsk.</td></tr>
+<tr><td><b>Læringsplattform</b></td><td>Canvas (etter registrering)</td><td>Moodle (krever studentkonto)</td></tr>
+<tr><td><b>Karakter</b></td><td>U, G, VG</td><td>Underkänd, Godkänd, Väl godkänd</td></tr>
+</table>
+</div>
+
+<div class="sv-sek" id="sv-sjekk">
+<h2>Sjekkliste</h2>
+<p class="liten">En liste per kurs, med lenken til hvert steg. Avkrysningen lagres i nettleseren på denne maskinen.</p>
+<div class="grid">
+<div><h3><span class="tag u">Umeå</span>Magisterkurs i idrottspedagogik</h3><div class="sjekk">
+<label><input type="checkbox" data-k="u-les"><span><span class="naar">Nå</span>Les <a href="https://www.umu.se/student/ny-student/valkommen-till-umea-universitet/valkomstinformation/magisterkurs-i-idrottspedagogik-vt27-20004/">velkomstinformasjonen</a>, <a href="https://www.umu.se/student/kurs-och-utbildningsplan/2ip039/">kursplanen</a> og siden <a href="https://www.umu.se/student/ny-student/for-dig-som-ska-plugga-pa-distans/">for distansestudenter</a>.</span></label>
+<label><input type="checkbox" data-k="u-epost"><span><span class="naar">Før jul</span>E-post til studieveileder (<a href="mailto:info.pedag@umu.se">info.pedag@umu.se</a>): når er de muntlige delene, språk i oppgaven, kursansvarlig og veileder. I juleferien svarer <a href="https://www.umu.se/student/ny-student/infocenter/">Infocenter</a>.</span></label>
+<label><input type="checkbox" data-k="u-bok"><span><span class="naar">Desember</span>Skaff pensumbøkene. Se <a href="https://www.umu.se/student/kurs-och-utbildningsplan/2ip039/#litteraturlista">litteraturlisten</a>.</span></label>
+<label><input type="checkbox" data-k="u-schema"><span><span class="naar">Fra 21.12.2026</span>Sjekk <a href="https://cloud.timeedit.net/umu/web/public1/s.html?h=t&sid=3&object=2514258163390193004&type=courseevent&l=sv">timeplanen i TimeEdit</a>. Foreløpig frem til fire uker før kursstart. Per 12.12 ligger det ingen bookinger der.</span></label>
+<label><input type="checkbox" data-k="u-id"><span><span class="naar">Rundt 11.1.2027</span>Aktiver Umu-id i <a href="https://administrationsverktyg.umu.se/kontoaktivering">Aktiveringsguiden</a>. Mulig omtrent en uke før terminstart, ofte tidligere, og det kommer ingen beskjed. Metoder: antagning.se-innlogging, eduID, Freja eID, eIDAS, BankID eller aktiveringskode. Mer på <a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/umu-id/">siden om Umu-id</a>.</span></label>
+<label><input type="checkbox" data-k="u-mfa"><span><span class="naar">Rett etter</span>Aktiver MFA etter <a href="https://manual.its.umu.se/aktivera-mfa/">manualen</a>. Kreves for Canvas og Studentwebben. Problemer: <a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/it-support/">Servicedesk</a>.</span></label>
+<label><input type="checkbox" data-k="u-reg"><span><span class="naar">11.1 til 19.1.2027</span>Registrer meg på kurset i Ladok via <a href="https://www.umu.se/student/dina-studier/registrera-dig-pa-kursen/">Studentwebben</a>. Den som ikke registrerer seg i perioden, kan miste plassen. <a href="https://ladokkonsortiet.se/instruktioner/introduktion-av-ladok-for-studenter?back=%2Finstruktioner">Film om registrering i Ladok</a>.</span></label>
+<label><input type="checkbox" data-k="u-canvas"><span><span class="naar">Etter registrering</span>Logg inn i <a href="https://www.canvas.umu.se/">Canvas</a> med Umu-id og MFA. Støtte: <a href="mailto:pedag-studentsupport@umu.se">pedag-studentsupport@umu.se</a>.</span></label>
+<label><input type="checkbox" data-k="u-zoom"><span><span class="naar">Før kursstart</span>Sett opp <a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/programvaror-och-tjanster/zoom/">Zoom</a> og test headset med mikrofon.</span></label>
+<label><input type="checkbox" data-k="u-start"><span><span class="naar">Mandag 18.1.2027</span>Kursstart. Tid og sted står i timeplanen.</span></label>
+<label><input type="checkbox" data-k="u-till"><span><span class="naar">Etter registrering</span>Søk tillgodoräknande for de siste 30 hp hos Studentcentrum/Examina.</span></label>
+</div></div>
+<div><h3><span class="tag l">Linné</span>Självständigt arbete (Master)</h3><div class="sjekk">
+<label><input type="checkbox" data-k="l-les"><span><span class="naar">Nå</span>Les <a href="https://www.lnu.se/student/ny-student/">Ny student</a>, <a href="https://kursplan.lnu.se/kursplaner/kursplan-5IV31E-4.pdf">kursplanen</a> og <a href="https://www.lnu.se/student/under-studierna/distansstudier/">Så funkar distansstudier</a>.</span></label>
+<label><input type="checkbox" data-k="l-epost"><span><span class="naar">Før jul</span>E-post til kursansvarlig Haris Pojskic (<a href="mailto:haris.pojskic@lnu.se">haris.pojskic@lnu.se</a>): tema, veileder, egne data, seminardatoer, språk.</span></label>
+<label><input type="checkbox" data-k="l-bok"><span><span class="naar">Desember</span>Skaff Backman (2016), Rapporter och uppsatser.</span></label>
+<label><input type="checkbox" data-k="l-konto"><span><span class="naar">Fra 25.12.2026</span>Hent studentkonto på <a href="https://account.lnu.se/">account.lnu.se</a>. Datoen er foreløpig, se <a href="https://serviceportalen.lnu.se/sv-se/article/1178779">datoer for studentkonto</a> og <a href="https://serviceportalen.lnu.se/sv-se/article/1386425">mer om studentkontoen</a>. Problemer: <a href="https://www.lnu.se/student/stod-och-service/it-och-support/">IT-support</a>.</span></label>
+<label><input type="checkbox" data-k="l-min"><span><span class="naar">Etter konto</span>Logg inn på <a href="https://www.lnu.se/student/min-sida/">Min sida</a>. Der ligger registrering, kursmateriell, studentmail, personlig timeplan og inngangen til Moodle.</span></label>
+<label><input type="checkbox" data-k="l-reg"><span><span class="naar">11.1 til 18.1.2027</span>Registrer meg i <a href="https://www.student.ladok.se/">Ladok för studenter</a>. Åpner en uke før kursstart, og må være gjort senest ved kursstart for å beholde plassen.</span></label>
+<label><input type="checkbox" data-k="l-post"><span><span class="naar">Ved registrering</span>Sjekk e-postadressen i Ladok (<a href="https://www.student.ladok.se/student/loggain">oppdater kontaktopplysninger</a>). Linné sender informasjon dit og til studentmailen.</span></label>
+<label><input type="checkbox" data-k="l-moodle"><span><span class="naar">Etter registrering</span>Finn kursrommet i Moodle via Min sida. Kursstart og velkomstinformasjon for distansestudenter ligger ofte der. Sjekk også <a href="https://cloud.timeedit.net/lnu/web/schema1/ri1Q7.html">TimeEdit</a>.</span></label>
+<label><input type="checkbox" data-k="l-start"><span><span class="naar">Mandag 18.1.2027</span>Kursstart. Finn datoene for de obligatoriske planleggings- og redovisningsseminarene.</span></label>
+<label><input type="checkbox" data-k="l-avbr"><span><span class="naar">Innen 8.2.2027</span>Bare hvis jeg må trekke meg: formelt avbrudd i Ladok innen tre uker etter kursstart, så kan kurset søkes på nytt senere.</span></label>
+<label><input type="checkbox" data-k="l-till"><span><span class="naar">Etter registrering</span>Søk tillgodoräknande for 105 hp, etter svar fra Linné om fremgangsmåten. Bakgrunn: <a href="https://www.lnu.se/utbildning/vara-kurser/bygg-din-egen-examen/">Bygg din egen examen</a>.</span></label>
+<label><input type="checkbox" data-k="l-m365"><span><span class="naar">Etter kursstart</span>Hent <a href="https://serviceportalen.lnu.se/sv-se/article/817974">Microsoft 365</a> med Linnés oppgavemal i Word.</span></label>
+</div></div>
+</div>
+</div>
+
+<div class="sv-sek" id="sv-datoer">
+<h2>Nøkkeldatoer</h2>
+<table>
+<tr><th style="width:20%">Dato</th><th style="width:14%">Hvor</th><th>Hva</th></tr>
+<tr><td>21.12.2026</td><td>Umeå</td><td>Fire uker før kursstart. Timeplanen er foreløpig frem til da.</td></tr>
+<tr><td>25.12.2026</td><td>Linné</td><td>Tidligste dato for å hente studentkonto (nasjonal opptaksrunde VT2027, foreløpig dato).</td></tr>
+<tr><td>Rundt 11.1.2027</td><td>Umeå</td><td>Umu-id og MFA kan aktiveres (omtrent en uke før terminstart, ofte tidligere).</td></tr>
+<tr><td>11.1.2027</td><td>Begge</td><td>Registreringen åpner. Umeå oppgir datoen. For Linné følger den av regelen «en uke før kursstart».</td></tr>
+<tr><td>18.1.2027</td><td>Begge</td><td>Kursstart. Siste frist for registrering ved Linné.</td></tr>
+<tr><td>19.1.2027</td><td>Umeå</td><td>Nettregistreringen stenger.</td></tr>
+<tr><td>8.2.2027</td><td>Linné</td><td>Tre uker etter kursstart. Formelt avbrudd innen da gjør at kurset kan søkes på nytt via antagning.se senere. Senere avbrudd krever omregistrering og ledig plass.</td></tr>
+<tr><td>6.6.2027</td><td>Begge</td><td>Kursslutt (uke 22).</td></tr>
+</table>
+<div class="merk">Ingen klokkeslett er kunngjort for noen av kursene per 12.12.2026. Datoer for seminarer, muntlige fremlegg og opposisjon mangler for begge.</div>
+</div>
+
+<div class="sv-sek" id="sv-umea">
+<h2>Umeå: Magisterkurs i idrottspedagogik, 30 hp</h2>
+<div class="grid">
+<div>
+<h3>Opplegg</h3>
+<ul>
+<li>Helt på distanse, uten fysiske treff. Velkomstinformasjonen sier at kurset ikke har faste tider eller dager der man forventes å sitte pålogget.</li>
+<li>Kursplanen sier samtidig at kurset har både asynkrone og synkrone innslag, og flere eksamensdeler er muntlige. Tidspunktene må avklares.</li>
+<li>Undervisningsformer: forelesninger, seminarer og veiledning.</li>
+<li>Utstyr: PC og headset med mikrofon.</li>
+<li>Omfang: omtrent 40 timer i uka.</li>
+<li>Veiledning brukes først og fremst i kursterminen, og bare i begrenset omfang terminen etter.</li>
+<li>Ansvarlig: Pedagogiska institutionen. Kursplanen gjelder fra 31.8.2026 (revidert 25.5.2026).</li>
+<li>Fordypning: avansert nivå, inneholder examensarbete for magisterexamen i idrottspedagogik.</li>
+</ul>
+<h3>Registrering og innlogging</h3>
+<ul>
+<li>Umu-id tildeles automatisk, men må aktiveres selv. Det trengs for registrering, innleveringer, resultater, studentmail og Canvas.</li>
+<li>MFA (flerfaktor) må være aktivert for Canvas og Studentwebben.</li>
+<li>Nettregistrering i Ladok via Studentwebben: 11. til 19. januar 2027.</li>
+<li>Jeg er ikke antatt med vilkår (VI), så det er ingenting å dokumentere før registrering.</li>
+<li>Har man vært registrert på samme kurskode før, må administratoren kontaktes. Gjelder ikke meg.</li>
+<li>Problemer med Umu-id eller MFA: IT-supporten Servicedesk.</li>
+</ul>
+</div>
+<div>
+<h3>Modul 1: Pedagogiska forskningsprocesser och metoder III, 15 hp</h3>
+<p>Vitenskapelig kunnskapsdannelse med vekt på teoribasert analyse. Teoretiske perspektiver, vitenskapsfilosofi og forskningsetikk knyttes til valg av design og metode. Modulen ender i en forskningsplan for oppgaven, med en plan for informasjon og kommunikasjon og en drøfting av samfunnsrelevans.</p>
+<h4>Eksamen</h4>
+<ul>
+<li>Individuell forskningsplan, skriftlig og muntlig (U, G)</li>
+<li>Aktiv deltakelse i et skriftlig seminar (U, G)</li>
+<li>Individuell skriftlig og muntlig refleksjonsoppgave (U, G, VG)</li>
+</ul>
+<p class="liten">VG på modulen krever VG på refleksjonsoppgaven.</p>
+<h3>Modul 2: Magisteruppsats, 15 hp</h3>
+<p>Oppgave der et vitenskapelig problem formuleres, undersøkes, analyseres, tolkes og drøftes. Temaet velges i samråd med veilederen. Oppgaven skal være relevant for det idrettspedagogiske forskningsfeltet og ha en teoretisk forankret analyse av innsamlede data.</p>
+<h4>Eksamen</h4>
+<ul>
+<li>Individuell skriftlig oppgave (U, G, VG)</li>
+<li>Aktiv deltakelse i muntlig og skriftlig opposisjonsseminar (U, G)</li>
+</ul>
+<p class="liten">VG på hele kurset krever VG på begge moduler. Hver eksamensdel har ordinært forsøk, nytt forsøk innen to måneder (tre måneder for prøver i mai og juni) og et tredje innen ett år etter kursslutt.</p>
+</div>
+</div>
+<h3>Litteratur (gyldig fra 31.8.2026)</h3>
+<div class="grid">
+<div class="ref">
+<h4>Modul 1, obligatorisk</h4>
+<p>Alvesson, M., &amp; Sköldberg, K. (2008). <i>Tolkning och reflektion: Vetenskapsfilosofi och kvalitativ metod</i> (2. uppl.). Studentlitteratur.</p>
+<p>Hjerm, M., Lindgren, S., &amp; Nilsson, M. (2014). <i>Introduktion till samhällsvetenskaplig analys</i> (2. uppl.). Gleerups.</p>
+<p>Vetenskapsrådet. (2024). <i>God forskningssed</i>. Vetenskapsrådet.</p>
+<p>Åsberg, R. (2001a). Det finns inga kvalitativa metoder, och inga kvantitativa heller för den delen: Det kvalitativa-kvantitativa argumentets missvisande retorik. <i>Forskning i Sverige, 6</i>(4), 270-292.</p>
+<p>Åsberg, R. (2001b). <i>Ontologi, epistemologi och metodologi: En kritisk genomgång av vissa grundläggande vetenskapsteoretiska begrepp och ansatser</i> (rev. uppl.). Institutionen för pedagogik och didaktik, Göteborg.</p>
+<p class="liten" style="text-indent:0;padding-left:0">I tillegg kommer 5 til 6 vitenskapelige artikler. Tidsskriftnavnet for Åsberg (2001a) er gjengitt slik litteraturlisten oppgir det. Jeg tror det riktige navnet er Pedagogisk forskning i Sverige, men det er ikke verifisert.</p>
+</div>
+<div class="ref">
+<h4>Modul 2, obligatorisk</h4>
+<p>Erikson, M. G. (2015). <i>Referera reflekterande: Konsten att referera och citera i beteendevetenskaperna</i> (2. uppl.). Studentlitteratur.</p>
+<p>Hjerm, M., Lindgren, S., &amp; Nilsson, M. (2014). <i>Introduktion till samhällsvetenskaplig analys</i> (2. uppl.). Gleerups.</p>
+<p>Rienecker, L., Stray Jørgensen, P., &amp; Lagerhammar, A. (2018). <i>Att skriva en bra uppsats</i> (4. uppl.). Liber.</p>
+<p>Vetenskapsrådet. (2024). <i>God forskningssed</i>. Vetenskapsrådet.</p>
+<p class="liten" style="text-indent:0;padding-left:0">Øvrig litteratur velges i samråd med veileder. ISBN: Alvesson 9789144046150, Hjerm 9789140686121, Erikson 9789144068879, Rienecker 9789147113644.</p>
+</div>
+</div>
+<h3>Lenker</h3>
+<ul>
+<li><a href="https://www.umu.se/student/ny-student/valkommen-till-umea-universitet/valkomstinformation/magisterkurs-i-idrottspedagogik-vt27-20004/">Velkomstinformasjon VT2027</a></li>
+<li><a href="https://www.umu.se/utbildning/kurser/magisterkurs-i-idrottspedagogik-2ip039/">Kurssiden</a> og <a href="https://www.umu.se/student/kurs-och-utbildningsplan/2ip039/">kursplanen med litteraturliste</a></li>
+<li><a href="https://cloud.timeedit.net/umu/web/public1/s.html?h=t&sid=3&object=2514258163390193004&type=courseevent&l=sv">Timeplan i TimeEdit</a></li>
+<li><a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/umu-id/">Om Umu-id</a>, <a href="https://administrationsverktyg.umu.se/kontoaktivering">Aktiveringsguiden</a>, <a href="https://manual.its.umu.se/aktivera-mfa/">manual for MFA</a>, <a href="https://administrationsverktyg.umu.se/Settings/ResetUser">glemt passord eller brukernavn</a> og <a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/it-support/">IT-support</a></li>
+<li><a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/programvaror-och-tjanster/ladok/">Om Ladok</a>, <a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/programvaror-och-tjanster/canvas/">om Canvas</a>, <a href="https://www.umu.se/student/stod-och-hjalp/it-tjanster/programvaror-och-tjanster/zoom/">Zoom</a>, <a href="https://www.umu.se/student/stod-och-hjalp/bibliotekets-tjanster/">biblioteket</a> og <a href="https://www.umu.se/student/ny-student/sa-funkar-studentwebben/">slik virker Studentwebben</a></li>
+<li><a href="https://www.antagning.se/se/start">Mina sidor på antagning.se</a></li>
+<li><a href="https://www.umu.se/student/dina-studier/registrera-dig-pa-kursen/">Registrering</a>, <a href="https://www.canvas.umu.se/">Canvas</a>, <a href="https://www.umu.se/student/ny-student/for-dig-som-ska-plugga-pa-distans/">For distansestudenter</a>, <a href="https://www.umu.se/student/ny-student/infocenter/">Infocenter</a></li>
+</ul>
+</div>
+
+<div class="sv-sek" id="sv-linne">
+<h2>Linné: Självständigt arbete (Master) i idrottsvetenskap, 15 hp</h2>
+<div class="grid">
+<div>
+<h3>Opplegg</h3>
+<ul>
+<li>Rent oppgavekurs på halv fart: planlegging, gjennomføring og rapportering av en vitenskapelig studie, og kritisk granskning av en annen oppgave.</li>
+<li>Undervisningen er løpende veiledning og seminarer på ulike stadier. Forelesninger ved behov.</li>
+<li><span class="obs">Obligatorisk oppmøte</span> på planleggingsseminarer og redovisningsseminarer. Datoene er ikke kunngjort. Linné opplyser at obligatoriske deler på distanse kan ligge i arbeidstiden.</li>
+<li>Oppgaven kan skrives på svensk eller engelsk.</li>
+<li>Kursansvarlig: dosent Haris Pojskic, Institutionen för idrottsvetenskap, Fakulteten för samhällsvetenskap.</li>
+<li>Kursplanen gjelder fra vårterminen 2023 (dnr 2022/2466-3.1.2.2).</li>
+<li>Eventuelle merkostnader i kurset dekkes av studenten.</li>
+</ul>
+<h3>Eksamen</h3>
+<ul>
+<li>Skriftlig selvstendig arbeid</li>
+<li>Forsvar av egen oppgave</li>
+<li>Muntlig opposisjon på en annens oppgave</li>
+</ul>
+<p class="liten">Godkänd krever godkjent oppgave og opposisjon, og aktiv deltakelse på planleggings- og redovisningsseminarene. Väl godkänd krever i tillegg godt utviklet selvstendighet og en kritisk reflekterende holdning. Egne karakterkriterier finnes, men er ikke hentet.</p>
+</div>
+<div>
+<h3>Læringsmål (forkortet)</h3>
+<ul>
+<li>Selvstendig formulere et forskningsproblem og gjennomføre en vitenskapelig studie i idrettsvitenskap</li>
+<li>Søke og bruke relevant vitenskapelig litteratur kritisk</li>
+<li>Gjøre rede for teori og tidligere forskning</li>
+<li>Reflektere kritisk over metodevalg og bruke metoden ved innsamling og bearbeiding av data</li>
+<li>Gjennomføre en kvalifisert analyse ut fra teori og tidligere forskning</li>
+<li>Skrive et vitenskapelig arbeid som holder akademiske krav til form og språk</li>
+<li>Drøfte og følge forskningsetiske regler</li>
+<li>Drøfte resultatenes betydning for praksis, vitenskap og samfunn</li>
+<li>Granske eget og andres arbeid kritisk</li>
+</ul>
+<h3>Registrering og innlogging</h3>
+<ul>
+<li>Studentkonto hentes på account.lnu.se, tidligst 25. desember 2026 (foreløpig dato).</li>
+<li>Registrering i Ladok för studenter åpner en uke før kursstart og må være gjort senest ved kursstart.</li>
+<li>Kursstart og timeplan for distansestudenter ligger ofte i Moodle. Kurssiden har ingen «Ny student»-boks.</li>
+<li>Informasjon sendes til e-posten i Ladok og til studentmailen.</li>
+</ul>
+</div>
+</div>
+<h3>Litteratur</h3>
+<div class="ref">
+<p>Backman, J. (2016). <i>Rapporter och uppsatser</i>. Studentlitteratur.</p>
+<p class="liten" style="text-indent:0;padding-left:0">ISBN 9789144097329. Ellers relevant litteratur for forskningsområdet, valgt i samråd med veileder.</p>
+</div>
+<h3>Lenker</h3>
+<ul>
+<li><a href="https://www.lnu.se/kurs/sjalvstandigt-arbete-master-i-idrottsvetenskap-5iv31e/distans-deltid-vt/">Kurssiden</a> og <a href="https://kursplan.lnu.se/kursplaner/kursplan-5IV31E-4.pdf">kursplanen</a></li>
+<li><a href="https://www.lnu.se/student/ny-student/">Ny student ved Linnéuniversitetet</a></li>
+<li><a href="https://account.lnu.se/">Hente studentkonto</a> og <a href="https://serviceportalen.lnu.se/sv-se/article/1178779">datoer for studentkonto</a></li>
+<li><a href="https://www.student.ladok.se/">Ladok för studenter</a>, <a href="https://www.lnu.se/student/min-sida/">Min sida (med Moodle)</a>, <a href="https://cloud.timeedit.net/lnu/web/schema1/ri1Q7.html">TimeEdit</a> og <a href="https://www.lnu.se/student/">Studentwebben</a></li>
+<li><a href="https://serviceportalen.lnu.se/sv-se/article/1386425">Mer om studentkontoen</a>, <a href="https://www.lnu.se/student/stod-och-service/it-och-support/">IT-support</a>, <a href="https://serviceportalen.lnu.se/sv-se/article/817974">Microsoft 365</a> og <a href="https://www.lnu.se/student/under-studierna/distansstudier/">Så funkar distansstudier</a></li>
+<li><a href="https://www.lnu.se/student/under-studierna/kurs-och-utbildningsplaner/">Søk i kurs- og utdanningsplaner</a> og <a href="https://www.lnu.se/ub/om-biblioteket/introduktion-till-biblioteket/">biblioteket</a></li>
+<li><a href="https://www.lnu.se/personal/haris.pojskic">Haris Pojskic</a> og <a href="https://www.lnu.se/utbildning/vara-kurser/bygg-din-egen-examen/">Bygg din egen examen</a></li>
+</ul>
+</div>
+
+<div class="sv-sek" id="sv-grad">
+<h2>Gradsplan</h2>
+<p class="liten">Hentet fra statusdokumentet av 26.11.2026 (Sverige_status_og_plan_v2). Ikke oppdatert med masteren i idrett fra USN, som kan gi andre og bedre emner til Linné-listen når karakterutskriften foreligger.</p>
+<div class="grid">
+<div>
+<h3>Umeå: magisterexamen i idrottspedagogik, 60 hp</h3>
+<ul>
+<li>30 hp fra magisterkurset, som dekker kravet om 30 hp avansert i hovedområdet og oppgave på minst 15 hp.</li>
+<li>30 hp må godskrives. Forslag: PED323 (UiB, 15 stp, masternivå) og IDR400 (UiA, 15 stp, masternivå).</li>
+<li>Reserver: pedagogikk fra PPU (UiS, 30 stp, høyst 15 hp på grunnivå kan inngå) og masteremner fra OsloMet.</li>
+<li>Søknad om tillgodoräknande sendes til Studentcentrum/Examina. Avslag kan påklages til Överklagandenämnden för högskolan.</li>
+</ul>
+</div>
+<div>
+<h3>Linné: masterexamen i idrottsvetenskap, 120 hp</h3>
+<ul>
+<li>15 hp fra oppgavekurset. 105 hp må godskrives.</li>
+<li>Forslag per 26.11: IDR401, IDR402, IDR404, IDR500, IDR502, IDR503 og IDR504 (masteroppgaven, 30 stp) fra UiA.</li>
+<li>Kravet om 30 hp selvstendig arbeid dekkes av 15 hp ved Linné pluss tidligere masteroppgave. Dette er ikke bekreftet av Linné.</li>
+<li>Linné bekrefter på egen side at en examen kan bygges av frittstående kurs.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="sv-sek" id="sv-apent">
+<h2>Åpne spørsmål</h2>
+<table>
+<tr><th style="width:11%">Hvor</th><th>Spørsmål</th><th style="width:27%">Hvem svarer</th></tr>
+<tr><td>Umeå</td><td>Når er de muntlige og synkrone delene (forskningsplan, refleksjonsoppgave, opposisjonsseminar)? Jeg er i UAE, tre timer foran Sverige om vinteren og to om sommeren.</td><td>Studieveileder, eller Canvas etter kursstart</td></tr>
+<tr><td>Umeå</td><td>Kan oppgaven og innleveringene skrives på norsk eller engelsk?</td><td>Studieveileder eller kursansvarlig</td></tr>
+<tr><td>Umeå</td><td>Hvem er kursansvarlig, og hvordan fordeles veiledere? Velkomstsiden oppgir ikke kursansvarlig.</td><td>Studieveileder</td></tr>
+<tr><td>Umeå</td><td>Godtas PED323 og IDR400 som de siste 30 hp i magisterexamen?</td><td>Studentcentrum/Examina</td></tr>
+<tr><td>Linné</td><td>Når er planleggings- og redovisningsseminarene, og foregår de på Zoom?</td><td>Haris Pojskic</td></tr>
+<tr><td>Linné</td><td>Tema, veileder og bruk av egne, allerede innsamlede data.</td><td>Haris Pojskic</td></tr>
+<tr><td>Linné</td><td>Holder 15 hp oppgave i masterexamen når jeg har 30 stp masteroppgave fra før? Kan 105 hp godskrives, og hvor søkes det?</td><td>Haris Pojskic og studieveileder ved fakultetet</td></tr>
+<tr><td>Linné</td><td>Lokal examensordning er ikke funnet.</td><td>Linné</td></tr>
+</table>
+</div>
+
+<div class="sv-sek" id="sv-kontakt">
+<h2>Kontakter</h2>
+<table>
+<tr><th style="width:11%">Hvor</th><th style="width:27%">Hvem</th><th style="width:30%">Brukes til</th><th>Kontakt</th></tr>
+<tr><td>Umeå</td><td>Jenny, studieveileder (velkomstsiden)</td><td>Studieplanlegging, opptakskrav, overordnede kursspørsmål</td><td><a href="mailto:info.pedag@umu.se">info.pedag@umu.se</a></td></tr>
+<tr><td>Umeå</td><td>Susanne, administrator</td><td>Registrering, studiebevis</td><td><a href="mailto:administration.pedag@umu.se">administration.pedag@umu.se</a></td></tr>
+<tr><td>Umeå</td><td>Camilla Jonsson, studieveileder (kurssiden)</td><td>Spørsmål om kurset</td><td><a href="mailto:pedag-idrott@umu.se">pedag-idrott@umu.se</a></td></tr>
+<tr><td>Umeå</td><td>Studentsupport, Pedagogiska institutionen</td><td>Canvas og teknisk støtte i kurset</td><td><a href="mailto:pedag-studentsupport@umu.se">pedag-studentsupport@umu.se</a></td></tr>
+<tr><td>Umeå</td><td>Infocenter</td><td>Åpent for spørsmål i jule- og nyttårsferien</td><td><a href="https://www.umu.se/student/ny-student/infocenter/">Infocenter</a></td></tr>
+<tr><td>Umeå</td><td>Studentcentrum/Examina</td><td>Tillgodoräknande og examen</td><td>Via studentsidene</td></tr>
+<tr><td>Linné</td><td>Haris Pojskic, dosent, kursansvarlig</td><td>Tema, veileder, seminarer</td><td><a href="mailto:haris.pojskic@lnu.se">haris.pojskic@lnu.se</a></td></tr>
+<tr><td>Linné</td><td>IT-support for studenter</td><td>Studentkonto og innlogging</td><td><a href="https://www.lnu.se/student/stod-och-service/it-och-support/">IT-support</a></td></tr>
+</table>
+<p class="liten">Umeå oppgir to ulike studieveiledere på to sider. Velkomstsiden er nyest og gjelder antatte studenter, så bruk info.pedag@umu.se først.</p>
+</div>
+
+<div class="sv-sek" id="sv-kilder">
+<h2>Kilder</h2>
+<ul>
+<li>Antagning.se, opptaksbeskjed for vårterminen 2027, lest 12.12.2026.</li>
+<li>Umeå universitet: velkomstinformasjon for Magisterkurs i idrottspedagogik VT2027 (20004), kurssiden, kursplan 2IP039 med litteraturliste, sidene om Umu-id, registrering og distansestudier, og TimeEdit. Hentet 12.12.2026.</li>
+<li>Linnéuniversitetet: kursside for LNU-16043, kursplan 5IV31E, siden «Ny student», Serviceportalens datoer for studentkonto (oppdatert 7.12.2026) og personsiden til Haris Pojskic. Hentet 12.12.2026.</li>
+<li>Sverige_status_og_plan_v2.docx (26.11.2026) for gradsplanen.</li>
+</ul>
+</div>
+
+
+</div></section>
 
   <section id="v-plan" class="view">
     <div class="secttl">Pågående grader – trykk for fagene</div>
@@ -442,7 +762,7 @@
 <script>
 /* ============ DATABLOKK – redigeres når nye datoer kommer ============ */
 const DATA = {
-  oppdatert: '8. desember 2026 (v97)',
+  oppdatert: '12. desember 2026 (v98)',
 
   BETALING: [
     { inst:'NIH', forhand:['betalt'], notat:'' },
@@ -624,6 +944,10 @@ const DATA = {
     { start:'2026-12-10', tid:'kl. 12.00', koder:['MARE520'], emne:'MARE520', tittel:'FRIST: skriftlig case 3000 ord ±10 % (arbeidskrav 2)', type:'frist', eks:true, oblig:true, status:'bekreftet', notat:'Leveres i Canvas Assignments (fristen bekreftet i Canvas-oppgaven). Muntlig eksamen 17.–18.12 bygger på denne. Alle arbeidskrav skal være godkjent innen 10.12. APA-stil. To veiledningsøkter à 45 min på utkast før fristen (avtales med Yaya Balla).' },
     { start:'2026-11-20', koder:['MASTER'], emne:'MASTER', tittel:'Eksamen: innlevering masteroppgave idrettsvitenskap (USN)', type:'eksamen', oblig:true, status:'bekreftet', notat:'Dato fra Åsmund 9.10. Klokkeslett ikke oppgitt – sjekk WISEflow/Studentweb. Oppmelding må være i orden.' },
     { start:'2026-12-14', tid:'kl. 12–15', koder:['MASTER'], emne:'MASTER', tittel:'Eksamen: høring om masteroppgaven i idrettsvitenskap (USN)', type:'eksamen', oblig:true, status:'bekreftet', notat:'På Teams, mandag 14.12 kl. 12.00–15.00 norsk tid (15.00–18.00 UAE). Dato, tid og form fra Åsmund 27.11.' },
+    { start:'2026-12-25', koder:['5IV31E'], emne:'5IV31E', tittel:'Linné: studentkonto kan hentes (account.lnu.se)', type:'info', status:'bekreft', notat:'Tidligste dato for nasjonal opptaksrunde VT2027. Datoen er foreløpig (Linnés serviceportal, oppdatert 7.12.2026). Kontoen gir Min sida, studentmail og Moodle. Se Sverige-fanen.' },
+    { start:'2027-01-11', slutt:'2027-01-19', koder:['2IP039'], emne:'2IP039', tittel:'Frist: registrering på Magisterkurs i idrottspedagogik (Umeå, Ladok)', type:'frist', oblig:true, status:'bekreftet', notat:'Nettregistrering i Ladok via Studentwebben er åpen 11.–19.1.2027. Uten registrering kan plassen ryke. Krever aktivert Umu-id og MFA (mulig omtrent en uke før terminstart, ofte tidligere). Kilde: velkomstinformasjonen VT2027, lest 12.12.2026. Se Sverige-fanen.' },
+    { start:'2027-01-11', slutt:'2027-01-18', koder:['5IV31E'], emne:'5IV31E', tittel:'Frist: registrering på Självständigt arbete (Master) i idrottsvetenskap (Linné, Ladok)', type:'frist', oblig:true, status:'bekreftet', notat:'Registrering i Ladok för studenter åpner en uke før kursstart og må være gjort senest ved kursstart 18.1.2027 for å beholde plassen. Åpningsdatoen 11.1 følger av regelen, Linné oppgir den ikke som dato. Kilde: lnu.se/student/ny-student, lest 12.12.2026. Se Sverige-fanen.' },
+    { start:'2027-01-18', koder:['2IP039','5IV31E'], emne:'Sverige', tittel:'Kursstart: Umeå (2IP039) og Linné (5IV31E)', type:'info', status:'bekreftet', notat:'Begge kursene går uke 3 til uke 22 (18.1–6.6.2027), på distanse uten fysiske treff. Klokkeslett er ikke kunngjort. Umeå: tid og sted står i TimeEdit, som er foreløpig til 21.12.2026. Linné: obligatoriske planleggings- og redovisningsseminarer, datoer ikke kunngjort. Se Sverige-fanen.' },
     { start:'2027-02-15', koder:['ANTAGNING'], emne:'Sverige (antagning.se)', tittel:'Antagning.se: anmälan till sommarkurser 2027 öppnar', type:'info', status:'bekreftet', notat:'Sommerkurs i Sverige via antagning.se (sommarterminen 2027). Kilde: antagning.se/viktiga datum.' },
     { start:'2027-03-15', koder:['ANTAGNING'], emne:'Sverige (antagning.se)', tittel:'Frist: sista anmälningsdag sommarkurser 2027 (antagning.se)', type:'frist', oblig:true, status:'bekreftet', notat:'Sommerkurs i Sverige via antagning.se (sommarterminen 2027). Kilde: antagning.se/viktiga datum. Frist for å søke sommerkursene på ordinær måte.' },
     { start:'2027-04-29', koder:['ANTAGNING'], emne:'Sverige (antagning.se)', tittel:'Antagning.se: antagningsbesked sommarkurser 2027', type:'info', status:'bekreftet', notat:'Sommerkurs i Sverige via antagning.se (sommarterminen 2027). Kilde: antagning.se/viktiga datum.' },
@@ -788,6 +1112,8 @@ const DATA = {
         { kode:'SEL130', navn:'Implementering av sosial og emosjonell læring', inst:'UiS', stp:5, status:'sokt', notat:'Søknad registrert; frist 10.1.2027' },
         { kode:'FHA852', navn:'Verktøy og metodar i systematisk folkehelsearbeid', inst:'HVL', stp:15, status:'plan', notat:'Flyttet fra H26' },
         { kode:'THP112', navn:'Ernæring i idrett', inst:'NIH', stp:5, status:'plan', notat:'Flyttet fra H26 (trakk seg 19.10.2026)' },
+        { kode:'2IP039', navn:'Magisterkurs i idrottspedagogik (30 hp)', inst:'Umeå', stp:30, status:'plan', notat:'Antatt og svart ja 12.12.2026. Registrering 11.–19.1.2027. Se Sverige-fanen.' },
+        { kode:'5IV31E', navn:'Självständigt arbete (Master) i idrottsvetenskap (15 hp)', inst:'Linné', stp:15, status:'plan', notat:'Antatt og svart ja 12.12.2026. Registrering 11.–18.1.2027. Se Sverige-fanen.' },
       ] },
       { id:'H27', navn:'Høst 2027', emner:[
         { kode:'MARE540', navn:'Active and Assisted Living', inst:'HVL', stp:10, status:'plan' },
@@ -1861,7 +2187,7 @@ function visView(){
   document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.view === VIEW));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('v-' + VIEW).classList.add('active');
-  const skjulVerktoy = (VIEW === 'utd' || VIEW === 'plan' || VIEW === 'uke' || VIEW === 'pensum' || VIEW === 'arbeidskrav' || VIEW === 'snarveier' || VIEW === 'eks');
+  const skjulVerktoy = (VIEW === 'utd' || VIEW === 'plan' || VIEW === 'uke' || VIEW === 'pensum' || VIEW === 'arbeidskrav' || VIEW === 'snarveier' || VIEW === 'eks' || VIEW === 'sverige');
   document.querySelector('.filterblokk').style.display = skjulVerktoy ? 'none' : '';
   document.getElementById('kpi-rad').style.display = skjulVerktoy ? 'none' : '';
   document.getElementById('betaling-linje').style.display = skjulVerktoy ? 'none' : '';
@@ -2122,6 +2448,19 @@ function init(){
   akHentRemote();
 }
 document.addEventListener('DOMContentLoaded', init);
+
+/* ---------- SVERIGE-FANEN: avkrysning (v98) ---------- */
+(function(){
+  var K = 'dash-sverige-vt27', st = {};
+  try{ st = JSON.parse(localStorage.getItem(K) || '{}'); }catch(err){}
+  document.querySelectorAll('#v-sverige .sjekk input').forEach(function(b){
+    if (Object.prototype.hasOwnProperty.call(st, b.dataset.k)) b.checked = st[b.dataset.k];
+    b.addEventListener('change', function(){ st[b.dataset.k] = b.checked; try{ localStorage.setItem(K, JSON.stringify(st)); }catch(err){} });
+  });
+  document.querySelectorAll('#v-sverige .sv-nav a').forEach(function(a){
+    a.addEventListener('click', function(ev){ ev.preventDefault(); var m = document.getElementById(a.getAttribute('href').slice(1)); if (m) m.scrollIntoView({ behavior:'smooth', block:'start' }); });
+  });
+})();
 </script>
 </body>
 </html>

@@ -2621,4 +2621,102 @@ DESCRIPTION:FHA851 – Mappeeksamen åpner i WISEflow
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:utd-5IV31E-20261225-linnestudentkonto@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T163000Z
+SUMMARY:5IV31E – Linné: studentkonto kan hentes
+DESCRIPTION:Tidligste dato (foreløpig) for å hente studentkonto på account.lnu.se. Se Sverige-fanen i dashbordet.
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+END:VEVENT
+BEGIN:VEVENT
+UID:utd-2IP039-20270111-umearegistreringapner@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T163000Z
+SUMMARY:2IP039 – Umeå: registreringen åpner (til 19.1)
+DESCRIPTION:Nettregistrering i Ladok via Studentwebben\, åpen 11.–19.1.2027. Aktiver Umu-id og MFA først.
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2IP039 – Umeå: registreringen åpner (til 19.1)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2IP039 – Umeå: registreringen åpner (til 19.1)
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utd-2IP039-20270119-umearegistreringfrist@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T163000Z
+SUMMARY:2IP039 – Umeå: siste dag for registrering
+DESCRIPTION:Nettregistreringen i Ladok stenger 19.1.2027. Uten registrering kan plassen ryke.
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2IP039 – Umeå: siste dag for registrering
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2IP039 – Umeå: siste dag for registrering
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utd-5IV31E-20270111-linneregistreringapner@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T163000Z
+SUMMARY:5IV31E – Linné: registreringen åpner (til 18.1)
+DESCRIPTION:Registrering i Ladok för studenter åpner en uke før kursstart. Må være gjort senest 18.1.2027.
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:5IV31E – Linné: registreringen åpner (til 18.1)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:5IV31E – Linné: registreringen åpner (til 18.1)
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utd-5IV31E-20270118-linneregistreringfrist@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T163000Z
+SUMMARY:5IV31E – Linné: siste dag for registrering
+DESCRIPTION:Registrering i Ladok må være gjort senest ved kursstart 18.1.2027 for å beholde plassen.
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:5IV31E – Linné: siste dag for registrering
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:5IV31E – Linné: siste dag for registrering
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utd-SVERIGE-20270118-kursstart@playful-naiad-32224f.netlify.app
+DTSTAMP:20261212T163000Z
+SUMMARY:Kursstart: Umeå (2IP039) og Linné (5IV31E)
+DESCRIPTION:Begge kursene starter uke 3 og går til uke 22 (6.6.2027). Klokkeslett ikke kunngjort.
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kursstart: Umeå (2IP039) og Linné (5IV31E)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kursstart: Umeå (2IP039) og Linné (5IV31E)
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
