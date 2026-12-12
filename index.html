@@ -773,7 +773,7 @@
 <script>
 /* ============ DATABLOKK – redigeres når nye datoer kommer ============ */
 const DATA = {
-  oppdatert: '12. desember 2026 (v103)',
+  oppdatert: '12. desember 2026 (v104)',
 
   BETALING: [
     { inst:'NIH', forhand:['betalt'], notat:'' },
@@ -2040,12 +2040,23 @@ const GRAD_GRUPPER = [
   { id:'msc-ern', kort:'MSc ernæring', type:'master' },
   { id:'bsc-idr', kort:'Bachelor', type:'bachelor' },
   { id:'ppu', kort:'PPU', type:'aarsenhet' },
+  { id:'paagaar', kort:'Pågående master', type:'master' },
   { id:'enkelt', kort:'Enkeltfag', type:'enkeltfag' },
 ];
+/* v104: emner som inngår i en pågående grad eller en navngitt kvalifikasjon skal ikke stå som «Enkeltfag» */
+const PAAGAAR_KORT = { 'uib-ped':'Master pedagogikk (UiB)', 'usn-idr':'Master idrettsvitenskap (USN)', 'usn-sh':'Master samfunn og helse (USN)', 'hvl-mare':'MSc Healthy Ageing (HVL)', 'hvl-msf':'Master samhandling og folkehelse (HVL)' };
+const PAAGAAR_AV = {}; DATA.PLAN.PAAGAAENDE.forEach(g => g.emner.forEach(x => { if (!PAAGAAR_AV[x.kode]) PAAGAAR_AV[x.kode] = g.id; }));
+function gradEtikett(e){
+  const gg = gradGruppe(e);
+  if (gg.id === 'paagaar') return { kort: (PAAGAAR_KORT[PAAGAAR_AV[e.k]] || 'Pågående master') + ' · pågår', type:'master' };
+  if (gg.id === 'enkelt'){ const g = DATA.UTDANNING.GRADER.find(x => x.id === gradFor(e)); if (g) return { kort:g.kort, type:g.type }; }
+  return gg;
+}
 function gradGruppe(e){
   const id = gradFor(e);
   if (id === 'msc-idr' || id === 'msc-ern' || id === 'ppu') return GRAD_GRUPPER.find(g => g.id === id);
   if (id === 'grunnfag' || id === 'mellomfag' || id === 'ern-aar') return GRAD_GRUPPER.find(g => g.id === 'bsc-idr');
+  if (id === 'enkelt' && PAAGAAR_AV[e.k]) return GRAD_GRUPPER.find(g => g.id === 'paagaar');
   return GRAD_GRUPPER.find(g => g.id === 'enkelt');
 }
 const KAR_BOKSTAV = { A:100, B:96, C:92, D:88, E:84, F:80 };
@@ -2069,7 +2080,7 @@ function utdVerdi(e, k){
   if (k === 't') return terminVal(e.t);
   if (k === 's') return e.s;
   if (k === 'kar') return karRank(e.kar);
-  if (k === 'grad') return gradGruppe(e).kort.toLowerCase();
+  if (k === 'grad') return gradEtikett(e).kort.toLowerCase();
   return String(e[k]).toLowerCase();
 }
 function byggUtdanning(){
@@ -2136,7 +2147,7 @@ function byggUtdanning(){
     return '<th class="' + (c.num ? 'num ' : '') + (UTD_SORT.k === c.k ? 'sorted' : '') + '" data-k="' + c.k + '">' + c.t + ar + '</th>';
   }).join('') + '</tr></thead>';
   const body = '<tbody>' + rader.map(e => {
-    const gi = gradGruppe(e);
+    const gi = gradEtikett(e);
     return '<tr><td class="navn">' + esc(e.n) + '</td><td class="kode">' + esc(e.k) + '</td><td>' + esc(e.i) + '</td><td>' + esc(e.t) + '</td><td class="num">' + fmtStp(e.s) + '</td><td><span class="kar ' + karKlasse(e.kar) + '">' + esc(e.kar) + '</span></td><td><span class="gb gb-' + gi.type + '">' + esc(gi.kort) + '</span></td><td class="tema">' + esc(e.tema) + '</td></tr>';
   }).join('') + '</tbody>';
   document.getElementById('utd-tabell').innerHTML = head + body;
@@ -2281,7 +2292,7 @@ function last(){
     if (s.UTD_TEMA) UTD_TEMA = s.UTD_TEMA;
     if (s.UTD_UNI) UTD_UNI = s.UTD_UNI;
     if (s.UTD_GRAD) UTD_GRAD = s.UTD_GRAD;
-    if (!['ALLE','msc-idr','msc-ern','bsc-idr','ppu','enkelt'].includes(UTD_GRAD)) UTD_GRAD = 'ALLE';
+    if (!['ALLE','msc-idr','msc-ern','bsc-idr','ppu','paagaar','enkelt'].includes(UTD_GRAD)) UTD_GRAD = 'ALLE';
     if (s.UTD_SORT && s.UTD_SORT.k) UTD_SORT = s.UTD_SORT;
   }catch(err){}
 }
