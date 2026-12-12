@@ -766,7 +766,7 @@
 <script>
 /* ============ DATABLOKK – redigeres når nye datoer kommer ============ */
 const DATA = {
-  oppdatert: '12. desember 2026 (v100)',
+  oppdatert: '12. desember 2026 (v101)',
 
   BETALING: [
     { inst:'NIH', forhand:['betalt'], notat:'' },
@@ -1068,13 +1068,13 @@ const DATA = {
       vurdering:'Sammensatt: mappe med to innleveringer (30 %) og individuell hjemmeeksamen over 7 dager (70 %). Begge må bestås. Karakter A–F. Datoer ikke publisert.', krav:'Ingen egne arbeidskrav utover de to mappeinnleveringene.', viktig:false,
       url:'https://www.nord.no/studier/emner/moh7002' },
     { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'UiS', kode:'SEL120', navn:'Emosjonell læring i skolen', stp:5,
-      form:'Søknad registrert (frist 31.12.2026), opptak ikke bekreftet. Emnesiden hos UiS lot seg ikke hente 12.12.2026, så form er ikke sjekket.',
-      vurdering:'Ikke sjekket. SEL110 og UTA130 i samme serie hadde 5-dagers hjemmeeksamen, 1500 ord, bestått/ikke bestått.', krav:'Ikke sjekket.', viktig:false,
-      url:'' },
-    { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'UiS', kode:'SEL130', navn:'Implementering av sosial og emosjonell læring', stp:5,
-      form:'Søknad registrert (frist 10.1.2027), opptak ikke bekreftet. Emnesiden hos UiS lot seg ikke hente 12.12.2026, så form er ikke sjekket.',
-      vurdering:'Ikke sjekket. SEL110 og UTA130 i samme serie hadde 5-dagers hjemmeeksamen, 1500 ord, bestått/ikke bestått.', krav:'Ikke sjekket.', viktig:false,
-      url:'' },
+      form:'Digitale forelesninger, med tilbud om inntil to synkrone samlinger. Søknad registrert (frist 31.12.2026), opptak ikke bekreftet.',
+      vurdering:'5-dagers skriftlig hjemmeeksamen, 1500 ord ±10 % (2250 ord i par), bestått/ikke bestått. Dato ikke publisert.', krav:'Ingen obligatoriske aktiviteter oppgitt på emnesiden.', viktig:false,
+      url:'https://www.uis.no/nb/course/SEL120_1' },
+    { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'UiS', kode:'SEL130', navn:'Implementering av sosial og emosjonell læring i skole og barnehage', stp:5,
+      form:'Digitale forelesninger, med tilbud om inntil to synkrone samlinger. Emneansvarlige: Ingrid Skage og Kaja Lillelien. Søknad registrert (frist 10.1.2027), opptak ikke bekreftet.',
+      vurdering:'Filmet presentasjon på 10 minutter basert på utdelt case, sendes inn til vurdering. Bestått/ikke bestått. Dato ikke publisert.', krav:'Ingen obligatoriske aktiviteter oppgitt på emnesiden.', viktig:false,
+      url:'https://www.uis.no/nb/course/SEL130_1' },
     { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'NIH', kode:'THP112', navn:'Ernæring i idrett', stp:5,
       form:'Helt nettbasert, organisert i moduler med digitale forelesninger, oppgaver og tekster. Hver modul avsluttes med obligatorisk quiz. Emneansvarlig: Kristin Lundanes Jonvik. Oppstartsdato ikke publisert.',
       vurdering:'To deler, begge bestått/ikke bestått: individuell flervalgseksamen og videopresentasjon på 5–7 minutter om et tema fra en av modulene. Dato ikke publisert.', krav:'Alle modulquizer bestått med minst 80 % riktig, og medstudentvurdering av en kasusrapport.', viktig:false,
@@ -1808,8 +1808,8 @@ const AK = {
   'FHA852': ['Individuelle øvingsoppgaver mellom samlingene','Presentasjon av øvingsoppgaver på samling','Skriftlig individuell oppgave'],
   'SPESPED102': ['Min. 70 % deltakelse i timeplanlagte aktiviteter','Individuell muntlig presentasjon','Muntlig eksamen (ca. 30 min, digitalt)'],
   'MOH7002': ['Mappeinnlevering 1','Mappeinnlevering 2','Hjemmeeksamen (7 dager)'],
-  'SEL120': ['Opptak bekreftet','Eksamen'],
-  'SEL130': ['Opptak bekreftet','Eksamen'],
+  'SEL120': ['Opptak bekreftet','Hjemmeeksamen (5 dager, 1500 ord ±10 %)'],
+  'SEL130': ['Opptak bekreftet','Filmet presentasjon (10 min) levert'],
   'THP112': ['Alle modulquizer bestått (minst 80 %)','Medstudentvurdering av kasusrapport','Flervalgseksamen','Videopresentasjon (5–7 min)'],
   '2IP039': ['Aktiver Umu-id og MFA','Registrer i Ladok via Studentwebben (11.–19.1.2027)','Logg inn i Canvas','Modul 1: individuell forskningsplan (skriftlig og muntlig)','Modul 1: skriftlig seminar','Modul 1: refleksjonsoppgave (skriftlig og muntlig)','Modul 2: magisteruppsats levert','Modul 2: opposisjonsseminar (muntlig og skriftlig)'],
   '5IV31E': ['Hent studentkonto på account.lnu.se (tidligst 25.12.2026)','Registrer i Ladok (11.–18.1.2027)','Finn kursrommet i Moodle','Avklar tema og veileder med kursansvarlig','Planleggingsseminar (obligatorisk)','Oppgaven levert','Redovisningsseminar: forsvar av egen oppgave','Muntlig opposisjon på en annens oppgave'],
@@ -1926,7 +1926,7 @@ const INST_CANVAS = {'HVL':'https://hvl.instructure.com','NIH':'https://nih.inst
 const STUDWEB='https://fsweb.no/studentweb/';
 const WISEFLOW='https://europe.wiseflow.net';
 const LEGANTO_URL={'PED323':'https://bibsys-d.alma.exlibrisgroup.com/leganto/public/47BIBSYS_UBB/lists/14836424180002207?auth=SAML','SPM105':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3797932400002238?auth=SAML','SPM106':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750272930002238?auth=SAML','KR\u00d8101':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750259530002238?auth=SAML','FAF100':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750246320002238?auth=SAML','THP112':'https://bibsys-ta.leganto.exlibrisgroup.com/leganto/public/47BIBSYS_NIH/lists/3750273430002238?auth=SAML','ERN851':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11603964780002221?auth=SAML','FHS8202':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11470342480002221?auth=SAML','MARE510':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11470487250002221?auth=SAML','MARE520':'https://bibsys-xc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIB/lists/11470488740002221?auth=SAML','MSH-SH4100':'https://bibsys-ua.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIT/lists/10936757550002210?auth=SAML','SPESPED101':'https://bibsys-uc.alma.exlibrisgroup.com/leganto/public/47BIBSYS_HIO/lists/7345688610002218?auth=SAML'};
-const KONTAKT={'MARE530':['Michel D. Landry',''],'MS1-323':['Heine Tønnesen Vestvik',''],'ERN852':['Iselin T. Vildmyren',''],'FHA852':['Ellen Eimhjellen Blom',''],'SPESPED102':['Line Børtveit og Silje Kathinka Erichsen',''],'MOH7002':['Kari Tande-Nilsen',''],'THP112':['Kristin Lundanes Jonvik',''],'5IV31E':['Haris Pojskic','haris.pojskic@lnu.se'],'2IP039':['Studieveileder, Pedagogiska institutionen','info.pedag@umu.se'],'ERN851':['Bodil Bj\u00f8rndal','bodil.bjorndal@hvl.no'],'FHS8202':['Bente Kvilhaugsvik','bente.kvilhaugsvik@hvl.no'],'MARE510':['Djenana Jalovcic','djenana.jalovcic@hvl.no'],'MARE520':['Hanne Kristin Tuntland','Hanne.Kristin.Tuntland@hvl.no'],'KR\u00d8100':['Petter Erik Leirhaug','petterel@nih.no'],'FAF100':['Niels (programleder), Marte og Thea (undervisningsteam)',''],'THP112':['Kristin Lundanes Jonvik (emneansvarlig) \u00b7 forum: Linn C. Risvang',''],'MOH7001':['Kari Tande-Nilsen','kari.tande-nilsen@nord.no'],'FHA851':['Ingrid Laukeland Djupegot (underviser)',''],'PED323':['Helene Marie Kjærgård Eide (emneansvarlig) · studieveileder Jeanett Svihus','info.psyfa@uib.no'],'MIK-1017':['Institutt for informatikk (UiT)','ifi.mik-1017@nt.uit.no'],'MIK-1025':['Institutt for arkeologi, historie og religionsvitenskap (UiT)','hsl-instadm@uit.no'],'SPESPED101':['Silje Kathinka Erichsen og Line Børtveit (emneansvarlige)','']};
+const KONTAKT={'SEL130':['Ingrid Skage og Kaja Lillelien',''],'MARE530':['Michel D. Landry',''],'MS1-323':['Heine Tønnesen Vestvik',''],'ERN852':['Iselin T. Vildmyren',''],'FHA852':['Ellen Eimhjellen Blom',''],'SPESPED102':['Line Børtveit og Silje Kathinka Erichsen',''],'MOH7002':['Kari Tande-Nilsen',''],'THP112':['Kristin Lundanes Jonvik',''],'5IV31E':['Haris Pojskic','haris.pojskic@lnu.se'],'2IP039':['Studieveileder, Pedagogiska institutionen','info.pedag@umu.se'],'ERN851':['Bodil Bj\u00f8rndal','bodil.bjorndal@hvl.no'],'FHS8202':['Bente Kvilhaugsvik','bente.kvilhaugsvik@hvl.no'],'MARE510':['Djenana Jalovcic','djenana.jalovcic@hvl.no'],'MARE520':['Hanne Kristin Tuntland','Hanne.Kristin.Tuntland@hvl.no'],'KR\u00d8100':['Petter Erik Leirhaug','petterel@nih.no'],'FAF100':['Niels (programleder), Marte og Thea (undervisningsteam)',''],'THP112':['Kristin Lundanes Jonvik (emneansvarlig) \u00b7 forum: Linn C. Risvang',''],'MOH7001':['Kari Tande-Nilsen','kari.tande-nilsen@nord.no'],'FHA851':['Ingrid Laukeland Djupegot (underviser)',''],'PED323':['Helene Marie Kjærgård Eide (emneansvarlig) · studieveileder Jeanett Svihus','info.psyfa@uib.no'],'MIK-1017':['Institutt for informatikk (UiT)','ifi.mik-1017@nt.uit.no'],'MIK-1025':['Institutt for arkeologi, historie og religionsvitenskap (UiT)','hsl-instadm@uit.no'],'SPESPED101':['Silje Kathinka Erichsen og Line Børtveit (emneansvarlige)','']};
 function lenkeChip(url,label){ return url ? '<a class="lenke-chip" href="'+url+'" target="_blank" rel="noopener">'+label+' \u2197</a>' : ''; }
 function lenkerHTML(e){ const chips=(e.lenker ? [lenkeChip(e.url,'Emneside')].concat(e.lenker.map(l=>lenkeChip(l[0],l[1]))) : [ lenkeChip(e.url,'Emneside'), lenkeChip(INST_CANVAS[e.uni]||'','Canvas'), lenkeChip(LEGANTO_URL[e.kode]||'','Leganto'), lenkeChip(STUDWEB,'Studentweb'), lenkeChip(WISEFLOW,'WISEflow') ]).filter(Boolean).join(''); return chips ? '<div class="drow"><span class="k">Lenker</span><div class="lenke-rad">'+chips+'</div></div>' : ''; }
 function kontaktHTML(e){ const k=KONTAKT[e.kode]; if(!k) return ''; const navn=esc(k[0]); const ep=k[1]; return '<div class="drow"><span class="k">Emneansvarlig</span>'+(ep ? '<a href="mailto:'+ep+'">'+navn+' \u00b7 '+ep+'</a>' : navn)+'</div>'; }
