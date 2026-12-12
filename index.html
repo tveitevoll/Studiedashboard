@@ -766,7 +766,7 @@
 <script>
 /* ============ DATABLOKK – redigeres når nye datoer kommer ============ */
 const DATA = {
-  oppdatert: '12. desember 2026 (v101)',
+  oppdatert: '12. desember 2026 (v102)',
 
   BETALING: [
     { inst:'NIH', forhand:['betalt'], notat:'' },
@@ -948,8 +948,8 @@ const DATA = {
     { start:'2026-12-10', tid:'kl. 12.00', koder:['MARE520'], emne:'MARE520', tittel:'FRIST: skriftlig case 3000 ord ±10 % (arbeidskrav 2)', type:'frist', eks:true, oblig:true, status:'bekreftet', notat:'Leveres i Canvas Assignments (fristen bekreftet i Canvas-oppgaven). Muntlig eksamen 17.–18.12 bygger på denne. Alle arbeidskrav skal være godkjent innen 10.12. APA-stil. To veiledningsøkter à 45 min på utkast før fristen (avtales med Yaya Balla).' },
     { start:'2026-11-20', koder:['MASTER'], emne:'MASTER', tittel:'Eksamen: innlevering masteroppgave idrettsvitenskap (USN)', type:'eksamen', oblig:true, status:'bekreftet', notat:'Dato fra Åsmund 9.10. Klokkeslett ikke oppgitt – sjekk WISEflow/Studentweb. Oppmelding må være i orden.' },
     { start:'2026-12-14', tid:'kl. 12–15', koder:['MASTER'], emne:'MASTER', tittel:'Eksamen: høring om masteroppgaven i idrettsvitenskap (USN)', type:'eksamen', oblig:true, status:'bekreftet', notat:'På Teams, mandag 14.12 kl. 12.00–15.00 norsk tid (15.00–18.00 UAE). Dato, tid og form fra Åsmund 27.11.' },
-    { start:'2026-12-31', koder:['SEL120'], emne:'SEL120', tittel:'Søknadsfrist SEL120 (UiS) – søknad registrert', type:'info', status:'bekreftet', notat:'Søknaden er registrert. Opptak ikke bekreftet.' },
-    { start:'2027-01-10', koder:['SEL130'], emne:'SEL130', tittel:'Søknadsfrist SEL130 (UiS) – søknad registrert', type:'info', status:'bekreftet', notat:'Søknaden er registrert. Opptak ikke bekreftet.' },
+    { start:'2026-12-31', koder:['SEL120'], emne:'SEL120', tittel:'Søknadsfrist SEL120 (UiS) – søknad registrert', type:'info', status:'bekreftet', notat:'Søknaden er registrert.' },
+    { start:'2027-01-10', koder:['SEL130'], emne:'SEL130', tittel:'Søknadsfrist SEL130 (UiS) – søknad registrert', type:'info', status:'bekreftet', notat:'Søknaden er registrert.' },
     { start:'2026-12-25', koder:['5IV31E'], emne:'5IV31E', tittel:'Linné: studentkonto kan hentes (account.lnu.se)', type:'info', status:'bekreft', notat:'Tidligste dato for nasjonal opptaksrunde VT2027. Datoen er foreløpig (Linnés serviceportal, oppdatert 7.12.2026). Kontoen gir Min sida, studentmail og Moodle. Se Sverige-fanen.' },
     { start:'2027-01-11', slutt:'2027-01-19', koder:['2IP039'], emne:'2IP039', tittel:'Frist: registrering på Magisterkurs i idrottspedagogik (Umeå, Ladok)', type:'frist', oblig:true, status:'bekreftet', notat:'Nettregistrering i Ladok via Studentwebben er åpen 11.–19.1.2027. Uten registrering kan plassen ryke. Krever aktivert Umu-id og MFA (mulig omtrent en uke før terminstart, ofte tidligere). Kilde: velkomstinformasjonen VT2027, lest 12.12.2026. Se Sverige-fanen.' },
     { start:'2027-01-11', slutt:'2027-01-18', koder:['5IV31E'], emne:'5IV31E', tittel:'Frist: registrering på Självständigt arbete (Master) i idrottsvetenskap (Linné, Ladok)', type:'frist', oblig:true, status:'bekreftet', notat:'Registrering i Ladok för studenter åpner en uke før kursstart og må være gjort senest ved kursstart 18.1.2027 for å beholde plassen. Åpningsdatoen 11.1 følger av regelen, Linné oppgir den ikke som dato. Kilde: lnu.se/student/ny-student, lest 12.12.2026. Se Sverige-fanen.' },
@@ -1068,11 +1068,11 @@ const DATA = {
       vurdering:'Sammensatt: mappe med to innleveringer (30 %) og individuell hjemmeeksamen over 7 dager (70 %). Begge må bestås. Karakter A–F. Datoer ikke publisert.', krav:'Ingen egne arbeidskrav utover de to mappeinnleveringene.', viktig:false,
       url:'https://www.nord.no/studier/emner/moh7002' },
     { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'UiS', kode:'SEL120', navn:'Emosjonell læring i skolen', stp:5,
-      form:'Digitale forelesninger, med tilbud om inntil to synkrone samlinger. Søknad registrert (frist 31.12.2026), opptak ikke bekreftet.',
+      form:'Digitale forelesninger, med tilbud om inntil to synkrone samlinger. Søknad registrert (frist 31.12.2026).',
       vurdering:'5-dagers skriftlig hjemmeeksamen, 1500 ord ±10 % (2250 ord i par), bestått/ikke bestått. Dato ikke publisert.', krav:'Ingen obligatoriske aktiviteter oppgitt på emnesiden.', viktig:false,
       url:'https://www.uis.no/nb/course/SEL120_1' },
     { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'UiS', kode:'SEL130', navn:'Implementering av sosial og emosjonell læring i skole og barnehage', stp:5,
-      form:'Digitale forelesninger, med tilbud om inntil to synkrone samlinger. Emneansvarlige: Ingrid Skage og Kaja Lillelien. Søknad registrert (frist 10.1.2027), opptak ikke bekreftet.',
+      form:'Digitale forelesninger, med tilbud om inntil to synkrone samlinger. Emneansvarlige: Ingrid Skage og Kaja Lillelien. Søknad registrert (frist 10.1.2027).',
       vurdering:'Filmet presentasjon på 10 minutter basert på utdelt case, sendes inn til vurdering. Bestått/ikke bestått. Dato ikke publisert.', krav:'Ingen obligatoriske aktiviteter oppgitt på emnesiden.', viktig:false,
       url:'https://www.uis.no/nb/course/SEL130_1' },
     { kat:'Online uten obligatoriske direkteaktiviteter', sem:'V27', uni:'NIH', kode:'THP112', navn:'Ernæring i idrett', stp:5,
@@ -1808,8 +1808,8 @@ const AK = {
   'FHA852': ['Individuelle øvingsoppgaver mellom samlingene','Presentasjon av øvingsoppgaver på samling','Skriftlig individuell oppgave'],
   'SPESPED102': ['Min. 70 % deltakelse i timeplanlagte aktiviteter','Individuell muntlig presentasjon','Muntlig eksamen (ca. 30 min, digitalt)'],
   'MOH7002': ['Mappeinnlevering 1','Mappeinnlevering 2','Hjemmeeksamen (7 dager)'],
-  'SEL120': ['Opptak bekreftet','Hjemmeeksamen (5 dager, 1500 ord ±10 %)'],
-  'SEL130': ['Opptak bekreftet','Filmet presentasjon (10 min) levert'],
+  'SEL120': ['Hjemmeeksamen (5 dager, 1500 ord ±10 %)'],
+  'SEL130': ['Filmet presentasjon (10 min) levert'],
   'THP112': ['Alle modulquizer bestått (minst 80 %)','Medstudentvurdering av kasusrapport','Flervalgseksamen','Videopresentasjon (5–7 min)'],
   '2IP039': ['Aktiver Umu-id og MFA','Registrer i Ladok via Studentwebben (11.–19.1.2027)','Logg inn i Canvas','Modul 1: individuell forskningsplan (skriftlig og muntlig)','Modul 1: skriftlig seminar','Modul 1: refleksjonsoppgave (skriftlig og muntlig)','Modul 2: magisteruppsats levert','Modul 2: opposisjonsseminar (muntlig og skriftlig)'],
   '5IV31E': ['Hent studentkonto på account.lnu.se (tidligst 25.12.2026)','Registrer i Ladok (11.–18.1.2027)','Finn kursrommet i Moodle','Avklar tema og veileder med kursansvarlig','Planleggingsseminar (obligatorisk)','Oppgaven levert','Redovisningsseminar: forsvar av egen oppgave','Muntlig opposisjon på en annens oppgave'],
