@@ -37,6 +37,12 @@
   .brand .logo b{color:var(--rust)}
   .brand .tag{font-size:11px;font-weight:600;color:var(--dus);letter-spacing:.04em}
   .hmeta{font-size:11px;color:var(--dus);font-weight:500}
+  .utd-total{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+  .utd-total>div{background:var(--kort);border:1px solid var(--kant);border-left:5px solid var(--brun);border-radius:10px;padding:10px 16px}
+  .utd-total b{display:block;color:var(--mork);font-size:18px}
+  .utd-total .ut-hoved{border-left-color:var(--rust)}
+  .utd-total .ut-hoved b{font-size:28px}
+  .utd-total span{font-size:12px;color:var(--dus);font-weight:600}
   .semsw{display:inline-flex;border:1px solid var(--kant2);border-radius:999px;overflow:hidden;background:var(--kort)}
   .semsw button{border:0;background:transparent;color:var(--dus);font:inherit;font-size:12.5px;font-weight:800;padding:7px 14px;cursor:pointer;min-height:34px}
   .semsw button.aktiv{background:var(--rust);color:#fff}
@@ -746,6 +752,7 @@
   </section>
 
   <section id="v-utd" class="view">
+    <div class="utd-total" id="utd-total"></div>
     <div class="secttl" id="utd-ttl">Alle emneresultater</div>
     <div class="chips" id="utd-uni-chips"></div>
     <div class="chips" id="utd-grad-chips"></div>
@@ -766,7 +773,7 @@
 <script>
 /* ============ DATABLOKK – redigeres når nye datoer kommer ============ */
 const DATA = {
-  oppdatert: '12. desember 2026 (v102)',
+  oppdatert: '12. desember 2026 (v103)',
 
   BETALING: [
     { inst:'NIH', forhand:['betalt'], notat:'' },
@@ -2114,6 +2121,13 @@ function byggUtdanning(){
     if (typeof av === 'string') return UTD_SORT.dir * av.localeCompare(bv, 'no');
     return UTD_SORT.dir * (av - bv);
   });
+  const fmtStp = v => String(Math.round(v * 10) / 10).replace('.', ',');
+  const totStp = U.EMNER.reduce((s,e) => s + e.s, 0);
+  const aarStp = aar => U.EMNER.filter(e => String(e.t).startsWith(aar)).reduce((s,e) => s + e.s, 0);
+  document.getElementById('utd-total').innerHTML =
+    '<div class="ut-hoved"><b>' + fmtStp(totStp) + ' stp</b><span>totalt fullført så langt · ' + U.EMNER.length + ' emner</span></div>' +
+    '<div class="ut-del"><b>' + fmtStp(aarStp('2026')) + ' stp</b><span>fullført i 2026</span></div>' +
+    '<div class="ut-del"><b>' + fmtStp(aarStp('2026 Høst')) + ' stp</b><span>registrert høsten 2026</span></div>';
   const sumStp = rader.reduce((s,e) => s + e.s, 0);
   document.getElementById('utd-ttl').textContent =
     'Alle emneresultater · ' + rader.length + ' oppføringer · ' + String(Math.round(sumStp * 10) / 10).replace('.', ',') + ' stp';
